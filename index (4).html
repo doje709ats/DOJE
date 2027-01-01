@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" translate="no">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#1e1410" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="DOJE" />
+  <meta name="google" content="notranslate" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/jpeg" href="./40259.jpg" />
+  <link rel="apple-touch-icon" href="./40259.jpg" />
+  <title>DOJE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-dark: #160f0c; --bg-warm: #2a1811; --amber: #e29a3b; --sienna: #9c3d26;
+      --sage: #8e9b90; --cream: #fbf6ec; --paper: #fffdf8; --ink: #1d1612;
+      --ink-soft: #66584f; --line: rgba(29, 22, 18, 0.14); --gold: #d4a638;
+      --sticker-bg: #f4e6cc; --danger: #9e2d2b; --danger-soft: #fce8e6;
+      --spotify: #1db954;
+      --radius: 20px; --shadow: 0 14px 34px rgba(14, 9, 6, 0.24);
+      --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; font-family: var(--font-sans); color: var(--ink);
+      background:
+        radial-gradient(circle at 12% 8%, rgba(226, 154, 59, 0.42), transparent 44%),
+        radial-gradient(circle at 88% 18%, rgba(156, 61, 38, 0.48), transparent 46%),
+        radial-gradient(circle at 75% 82%, rgba(142, 155, 144, 0.34), transparent 48%),
+        linear-gradient(160deg, var(--bg-dark), var(--bg-warm) 55%, #1d1310);
+      min-height: 100vh; padding-bottom: 104px; position: relative; overflow-x: hidden;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 1; opacity: 0.06;
+      background-image: radial-gradient(rgba(255, 250, 240, 0.85) 0.6px, transparent 0.6px); background-size: 3px 3px;
+    }
+    header {
+      position: sticky; top: 0; z-index: 20; backdrop-filter: blur(16px);
+      background: rgba(24, 15, 12, 0.88); border-bottom: 1px solid rgba(251, 246, 236, 0.14);
+      padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; color: var(--cream); }
+    .brand-avatar {
+      width: 36px; height: 36px; border-radius: 50%; object-fit: cover;
+      border: 2px solid var(--gold); box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+    }
+    .brand h1 { margin: 0; font-family: var(--font-serif); font-size: 1.45rem; font-weight: 700; letter-spacing: 0.06em; }
+    .brand span { font-size: 0.72rem; padding: 2px 9px; border-radius: 999px; background: rgba(251,246,236,0.14); color: #f6e4be; }
+    .header-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    .btn {
+      border: 1px solid rgba(251,246,236,0.24); background: rgba(255,253,248,0.95); color: var(--ink);
+      padding: 8px 13px; border-radius: 999px; cursor: pointer; font-size: 0.82rem; font-weight: 600;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: linear-gradient(135deg, #f2b857, var(--sienna)); color: #fffdf8; border: 0; }
+    .btn-spotify { background: var(--spotify); color: #0b1810; border: 0; font-weight: 700; }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); border: 1px solid rgba(158,45,43,0.25); }
+    .btn-ghost { background: var(--cream); border: 1px solid var(--line); }
+    main { position: relative; z-index: 2; max-width: 1140px; margin: 0 auto; padding: 18px; }
+
+    .viewfinder {
+      background: rgba(255,253,248,0.96); border-radius: 24px; padding: 15px 18px; margin-bottom: 16px;
+      box-shadow: var(--shadow); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    }
+    .section-heading { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .section-emoji { font-size: 1.45rem; }
+    .letter-tiles { display: flex; gap: 4px; flex-wrap: wrap; }
+    .tile {
+      width: 28px; height: 32px; display: grid; place-items: center; font-family: var(--font-serif);
+      font-weight: 700; font-size: 1.05rem; border-radius: 6px; color: #fffdf8; background: #2c5b63;
+    }
+    .tile:nth-child(2n) { background: var(--sienna); transform: rotate(2deg); }
+    .tile:nth-child(3n) { background: #c98628; transform: rotate(-2deg); }
+    .tile:nth-child(4n) { background: #5a3c6b; }
+    .vf-meta { font-size: 0.82rem; color: var(--ink-soft); display: flex; align-items: center; gap: 8px; }
+    .rec-dot { width: 9px; height: 9px; border-radius: 50%; background: #d93829; }
+
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .chip {
+      border: 1px dashed rgba(255,253,248,0.45); background: rgba(255,253,248,0.14); color: var(--cream);
+      padding: 6px 13px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+    }
+    .chip.active { background: var(--cream); color: var(--ink); border-style: solid; }
+
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .stat-card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow); }
+    .stat-label { font-size: 0.78rem; color: var(--ink-soft); }
+    .stat-value { font-family: var(--font-serif); font-size: 1.95rem; font-weight: 700; margin-top: 2px; }
+
+    .months-strip { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 8px; margin-bottom: 18px; }
+    .month-pill { background: rgba(255,253,248,0.94); border: 1px solid var(--line); border-radius: 14px; padding: 8px 10px; text-align: center; box-shadow: var(--shadow); }
+    .month-pill small { display: block; font-size: 0.72rem; color: var(--ink-soft); }
+    .month-pill strong { font-family: var(--font-serif); font-size: 1.25rem; }
+
+    /* Scrapbook Journal Double Spread */
+    .journal-board {
+      grid-column: 1 / -1; background: var(--paper); border: 1px solid var(--line);
+      border-radius: 26px; padding: 18px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 14px;
+    }
+    .journal-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .journal-spread {
+      position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px;
+      background: #2f1d14; padding: 18px; border-radius: 24px;
+    }
+    .journal-spread::before {
+      content: ""; position: absolute; top: 18px; bottom: 18px; left: 50%; width: 10px; transform: translateX(-50%);
+      background: repeating-linear-gradient(to bottom, #160f0c 0 12px, #e8dcc6 12px 22px); border-radius: 6px; z-index: 2;
+    }
+    @media (max-width: 760px) {
+      .journal-spread { grid-template-columns: 1fr; }
+      .journal-spread::before { display: none; }
+    }
+    .journal-page {
+      border-radius: 18px; padding: 18px; min-height: 410px; display: flex; flex-direction: column; gap: 10px;
+      position: relative; overflow: hidden; border: 1px solid rgba(58,35,24,0.22);
+    }
+    .journal-page.theme-scrapbook { background: #f8f1e3; color: #241913; }
+    .journal-page.theme-film { background: repeating-linear-gradient(45deg, #f3ece0, #f3ece0 12px, #e8dcc8 12px, #e8dcc8 24px); color: #1d1612; }
+    .journal-page.theme-vinyl { background: #efe3d2; color: #241913; }
+    .journal-page.theme-disco { background: #141114; color: #fbf6ec; border-color: #b8292f; }
+    .journal-page.theme-sunlit { background: linear-gradient(180deg, #fff5cf, #f8d88a); color: #2b1a0c; }
+    .journal-page-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; border-bottom: 1px dashed currentColor; padding-bottom: 7px; font-size: 0.78rem; font-weight: 700; opacity: 0.85; }
+    .sticker-strip { display: flex; gap: 6px; flex-wrap: wrap; }
+    .scrap-sticker { padding: 3px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; background: #fffdf8; color: #241913; border: 1px dashed rgba(29,22,18,0.35); transform: rotate(-2deg); }
+    .scrap-sticker:nth-child(even) { transform: rotate(2deg); background: #f4e6cc; }
+    .film-strip { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; background: #121010; padding: 10px 8px; border-radius: 10px; border-top: 6px dashed #fbf6ec; border-bottom: 6px dashed #fbf6ec; }
+    .photo-collage { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .photo-collage img, .film-strip img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 8px; border: 3px solid #fffdf8; box-shadow: 0 6px 14px rgba(0,0,0,0.22); }
+    .vinyl-badge { align-self: center; width: 92px; height: 92px; border-radius: 50%; background: radial-gradient(circle, #f8f1e3 0 18%, #1d1612 20% 68%, #3a312c 70% 100%); border: 3px solid #e29a3b; display: grid; place-items: center; font-size: 0.65rem; font-weight: 800; color: #fbf6ec; }
+    .journal-body { font-family: var(--font-serif); font-size: 1.14rem; line-height: 1.5; white-space: pre-line; flex: 1; }
+
+    /* Spotify Music Hub */
+    .music-panel { grid-column: 1 / -1; background: var(--paper); border: 1px solid var(--line); border-radius: 24px; padding: 18px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 14px; }
+    .spotify-hero {
+      background: linear-gradient(135deg, #13281b, #1d1612 72%);
+      color: var(--cream); border-radius: 20px; padding: 16px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; align-items: center;
+    }
+    .now-playing-box { display: flex; gap: 12px; align-items: center; }
+    .now-playing-box img { width: 72px; height: 72px; border-radius: 12px; object-fit: cover; background: rgba(255,255,255,0.08); }
+    .spotify-config { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; }
+    .spotify-config input { background: rgba(255,253,248,0.95); color: var(--ink); border: 0; border-radius: 12px; padding: 9px 12px; font-size: 0.85rem; }
+    .badge-spotify { background: var(--spotify); color: #0c1710; padding: 3px 10px; border-radius: 999px; font-size: 0.72rem; font-weight: 800; }
+    .insights-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .insight-box { background: #fbf6ec; border: 1px solid var(--line); border-radius: 18px; padding: 14px; }
+    .insight-row { display: flex; justify-content: space-between; gap: 8px; padding: 7px 0; border-bottom: 1px dashed var(--line); font-size: 0.88rem; align-items: center; }
+    .insight-row:last-child { border-bottom: 0; }
+    .album-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+    .album-tile { background: #fbf6ec; border: 1px solid var(--line); border-radius: 16px; padding: 10px; display: flex; flex-direction: column; gap: 6px; }
+    .album-tile img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 12px; background: var(--sticker-bg); }
+    .following-chips { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .follow-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: #fffdf8; border: 1px solid var(--line); font-size: 0.82rem; font-weight: 600; }
+
+    /* Schedule carryover alert */
+    .carryover-banner { grid-column: 1 / -1; background: #fff6e5; border: 1.5px solid rgba(156, 61, 38, 0.35); border-radius: 18px; padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; box-shadow: var(--shadow); color: #4f2c1a; font-size: 0.88rem; font-weight: 600; }
+    .carryover-banner.clear { background: #eef6f0; border-color: rgba(44, 110, 73, 0.3); color: #214e35; }
+
+    /* Lace Calendar Schedule */
+    .calendar-shell { grid-column: 1 / -1; background: #3b2419; padding: 18px; border-radius: 30px; box-shadow: var(--shadow); }
+    .calendar-lace { background: #f5efe3; border-radius: 24px; padding: 24px 18px 22px; border: 6px dashed #3b2419; outline: 4px solid #f5efe3; color: #2f1d14; }
+    .cal-topbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    .cal-hero { text-align: center; margin-bottom: 18px; }
+    .cal-month-title { font-family: var(--font-serif); font-style: italic; font-size: clamp(2.4rem, 7vw, 3.8rem); line-height: 0.95; color: #3a2318; font-weight: 600; }
+    .cal-year-sub { font-size: 0.85rem; letter-spacing: 0.16em; font-weight: 700; color: #6b4e3d; margin-top: 4px; }
+    .cal-weekdays { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); text-align: center; font-size: 0.76rem; font-weight: 800; letter-spacing: 0.08em; color: #4a3022; margin-bottom: 6px; }
+    .cal-grid { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); border-top: 1.5px solid rgba(58, 35, 24, 0.55); border-left: 1.5px solid rgba(58, 35, 24, 0.55); background: rgba(255, 253, 248, 0.65); }
+    .cal-day { min-height: 76px; border-right: 1.5px solid rgba(58, 35, 24, 0.55); border-bottom: 1.5px solid rgba(58, 35, 24, 0.55); padding: 6px; cursor: pointer; display: flex; flex-direction: column; justify-content: space-between; gap: 4px; position: relative; transition: background 0.12s ease; }
+    .cal-day:hover { background: rgba(226, 154, 59, 0.16); }
+    .cal-day.outside { opacity: 0.36; background: rgba(58, 35, 24, 0.05); }
+    .cal-day.today { box-shadow: inset 0 0 0 2.5px var(--sienna); }
+    .cal-day-top { display: flex; justify-content: space-between; align-items: center; }
+    .cal-num { font-family: var(--font-serif); font-size: 1.05rem; font-weight: 700; }
+    .cal-badge { font-size: 0.68rem; font-weight: 800; padding: 1px 6px; border-radius: 999px; background: var(--sienna); color: #fffdf8; white-space: nowrap; }
+    .cal-badge.done { background: #2c6e49; }
+    .cal-preview { font-size: 0.7rem; line-height: 1.2; color: #3a2318; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+    .cal-preview.done { text-decoration: line-through; opacity: 0.65; }
+    .cal-footer-note { text-align: center; margin-top: 14px; font-size: 0.76rem; letter-spacing: 0.12em; font-weight: 700; color: #5b4031; text-transform: uppercase; }
+
+    .task-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: var(--cream); border: 1px solid var(--line); border-radius: 14px; padding: 10px 12px; }
+    .task-row.done .task-text { text-decoration: line-through; opacity: 0.55; }
+    .task-add-row { display: flex; gap: 8px; }
+
+    /* Bookshelf Visual */
+    .bookshelf-board { grid-column: 1 / -1; background: linear-gradient(180deg, #efe5d4, #e7d8c1); border: 1px solid rgba(93, 62, 38, 0.25); border-radius: 26px; padding: 24px 20px 28px; box-shadow: var(--shadow); }
+    .bookshelf-header { text-align: center; margin-bottom: 22px; color: #4f3422; }
+    .bookshelf-header .year-italic { font-family: var(--font-serif); font-style: italic; font-size: 2rem; line-height: 0.9; }
+    .bookshelf-header h2 { margin: 2px 0 0; font-family: var(--font-serif); font-size: 2.1rem; letter-spacing: 0.08em; font-weight: 700; }
+    .shelf-row { position: relative; padding: 0 8px 14px; margin-bottom: 26px; border-bottom: 14px solid #9d6b43; border-radius: 0 0 8px 8px; box-shadow: 0 8px 14px rgba(48, 26, 12, 0.24); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; align-items: end; }
+    .shelf-decor { display: flex; flex-direction: column; align-items: center; justify-content: flex-end; font-size: 2.2rem; line-height: 1; padding-bottom: 2px; user-select: none; }
+    .shelf-book { cursor: pointer; aspect-ratio: 3 / 4; border-radius: 6px; overflow: hidden; background: #f8f1e4; border: 1px solid rgba(79, 52, 34, 0.22); box-shadow: 0 6px 12px rgba(29, 22, 18, 0.22); transition: transform 0.15s ease; }
+    .shelf-book:hover { transform: translateY(-5px); }
+    .shelf-book img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .shelf-book-blank { width: 100%; height: 100%; display: grid; place-items: center; text-align: center; padding: 8px; font-family: var(--font-serif); font-size: 0.95rem; font-weight: 700; color: #5b3d28; background: linear-gradient(155deg, #fbf5ea, #eadbc2); }
+
+    .buylist-panel { grid-column: 1 / -1; background: var(--paper); border: 1px solid var(--line); border-radius: 24px; padding: 18px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 14px; }
+    .buylist-form { display: grid; grid-template-columns: 1.4fr 1fr auto; gap: 8px; }
+    .buylist-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; background: var(--cream); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; }
+    .buylist-item.bought .buy-title { text-decoration: line-through; opacity: 0.55; }
+    .buy-title { font-family: var(--font-serif); font-size: 1.22rem; font-weight: 700; margin: 0; }
+
+    .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+    .cards-grid.two-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+    .card.poster-only { cursor: pointer; transition: transform 0.16s ease; }
+    .card.poster-only:hover { transform: translateY(-3px); }
+    .poster-frame { width: 100%; aspect-ratio: 3 / 4; background: var(--sticker-bg); overflow: hidden; }
+    .poster-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .poster-placeholder { width: 100%; height: 100%; display: grid; place-items: center; text-align: center; padding: 14px; font-family: var(--font-serif); font-size: 1.25rem; font-weight: 700; color: var(--sienna); background: linear-gradient(145deg, #f7ecd6, #ead2ab); }
+    .poster-caption { padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; border-top: 1px dashed var(--line); }
+    .poster-caption strong { font-family: var(--font-serif); font-size: 1.12rem; font-weight: 700; }
+
+    .ratio-1-1 { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; background: var(--sticker-bg); display: block; }
+    .free-photo { width: 100%; height: auto; max-height: 360px; object-fit: cover; background: var(--sticker-bg); display: block; }
+    .card-body { padding: 13px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .sticker { display: inline-block; font-size: 0.72rem; padding: 3px 10px; border-radius: 999px; background: var(--sticker-bg); color: var(--sienna); border: 1px dashed rgba(156,61,38,0.35); font-weight: 600; width: fit-content; }
+    .card-title { margin: 0; font-family: var(--font-serif); font-size: 1.26rem; font-weight: 700; }
+    .meta { margin: 0; font-family: var(--font-serif); font-size: 0.98rem; color: var(--ink-soft); line-height: 1.38; white-space: pre-line; }
+    .card-actions { display: flex; justify-content: flex-end; gap: 6px; flex-wrap: wrap; margin-top: auto; padding-top: 8px; border-top: 1px dashed var(--line); }
+    .multi-photos { display: grid; grid-template-columns: repeat(auto-fit, minmax(72px, 1fr)); gap: 6px; padding: 10px 10px 0; }
+    .multi-photos img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 10px; }
+
+    .folder-card { background: var(--paper); border: 1px solid var(--line); border-radius: 22px; padding: 18px; box-shadow: var(--shadow); cursor: pointer; display: flex; flex-direction: column; gap: 8px; }
+    .folder-top { display: flex; justify-content: space-between; align-items: center; }
+    .folder-num { font-family: var(--font-serif); font-size: 1.65rem; font-weight: 700; color: var(--ink); }
+    .folder-thumbs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 4px; }
+    .folder-thumbs img { width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 10px; }
+    .open-bucket-banner { background: var(--paper); border: 1px solid var(--line); border-radius: 20px; padding: 14px 16px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; box-shadow: var(--shadow); }
+
+    .mood-panel { background: var(--paper); border: 1px solid var(--line); border-radius: 24px; padding: 16px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 14px; }
+    .mood-toolbar { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .mood-legend { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .mood-pill { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border-radius: 999px; border: 2px solid var(--line); background: var(--cream); cursor: pointer; font-size: 0.82rem; font-weight: 700; }
+    .mood-pill.active { border-color: var(--ink); box-shadow: 0 0 0 2px rgba(29,22,18,0.18); }
+    .mood-swatch { width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.25); }
+    .mood-add-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .mood-add-bar input[type="text"] { border: 1px solid var(--line); background: var(--cream); border-radius: 12px; padding: 7px 11px; font-size: 0.86rem; }
+    .mood-add-bar input[type="color"] { width: 42px; height: 34px; border: 0; background: transparent; cursor: pointer; }
+    .mood-table-wrap { overflow-x: auto; border-radius: 16px; border: 1.5px solid var(--ink); background: #fff; }
+    table.mood-grid { border-collapse: collapse; width: 100%; min-width: 540px; text-align: center; }
+    table.mood-grid th, table.mood-grid td { border: 1px solid rgba(29,22,18,0.45); padding: 0; height: 30px; font-size: 0.78rem; }
+    table.mood-grid th { background: var(--cream); font-family: var(--font-serif); font-weight: 700; font-size: 0.95rem; width: 42px; }
+    table.mood-grid td.day-col { background: var(--cream); font-family: var(--font-serif); font-weight: 700; width: 42px; }
+    table.mood-grid td.cell { cursor: pointer; position: relative; }
+    table.mood-grid td.cell.invalid { background: #e8e2d9; cursor: not-allowed; opacity: 0.55; }
+    table.mood-grid td.cell.has-note::after { content: "•"; position: absolute; right: 2px; top: -3px; font-size: 0.85rem; color: rgba(255,255,255,0.92); text-shadow: 0 0 2px rgba(0,0,0,0.65); }
+
+    .choice-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }
+    .choice-card { border: 2px solid var(--line); background: var(--cream); border-radius: 16px; padding: 10px 8px; text-align: center; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .choice-card.active { border-color: var(--sienna); background: #fae8dc; }
+    .choice-card span.icon { font-size: 1.5rem; }
+    .choice-card small { font-family: var(--font-serif); font-size: 0.98rem; font-weight: 700; }
+
+    .star-picker { display: flex; flex-direction: column; gap: 8px; background: var(--cream); border: 1px solid var(--line); border-radius: 14px; padding: 12px; }
+    .stars-row, .fraction-row { display: flex; gap: 6px; flex-wrap: wrap; }
+    .star-btn { border: 1px solid var(--line); background: var(--paper); border-radius: 10px; padding: 6px 10px; cursor: pointer; font-weight: 700; color: var(--gold); }
+    .star-btn.active { background: #fff3d1; border-color: var(--gold); }
+    .frac-btn { border: 1px solid var(--line); background: var(--paper); border-radius: 999px; padding: 4px 10px; font-size: 0.78rem; cursor: pointer; font-weight: 600; }
+    .frac-btn.active { background: var(--sienna); color: #fffdf8; border-color: var(--sienna); }
+
+    .voice-box { background: var(--cream); border: 1px solid var(--line); border-radius: 14px; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .voice-controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    audio { width: 100%; height: 40px; margin-top: 4px; }
+
+    nav.bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 25; background: rgba(24, 15, 12, 0.92);
+      backdrop-filter: blur(18px); border-top: 1px solid rgba(251,246,236,0.16); display: flex; overflow-x: auto; gap: 6px;
+      padding: 9px 12px calc(9px + env(safe-area-inset-bottom));
+    }
+    .nav-item { border: 0; background: transparent; color: rgba(251,246,236,0.76); padding: 8px 13px; border-radius: 999px; white-space: nowrap; font-size: 0.8rem; font-weight: 600; cursor: pointer; }
+    .nav-item.active { background: linear-gradient(135deg, var(--amber), var(--sienna)); color: #fffdf8; }
+
+    .modal-backdrop { position: fixed; inset: 0; z-index: 50; background: rgba(14,9,6,0.72); display: none; align-items: center; justify-content: center; padding: 14px; }
+    .modal-backdrop.open { display: flex; }
+    .modal-card { background: var(--paper); border-radius: 24px; width: min(760px, 96vw); max-height: 90vh; overflow: auto; box-shadow: 0 24px 60px rgba(0,0,0,0.45); }
+    .modal-head, .modal-foot { padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: var(--paper); z-index: 3; }
+    .modal-head strong { font-family: var(--font-serif); font-size: 1.35rem; }
+    .modal-foot { top: auto; bottom: 0; border-top: 1px solid var(--line); border-bottom: 0; justify-content: flex-end; gap: 10px; }
+    .modal-body { padding: 18px 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field.full { grid-column: 1 / -1; }
+    .field label { font-size: 0.78rem; color: var(--ink-soft); font-weight: 700; }
+    .field input, .field select, .field textarea { border: 1px solid var(--line); background: var(--cream); border-radius: 12px; padding: 10px 12px; font-size: 0.9rem; }
+    .field textarea { min-height: 76px; resize: vertical; }
+
+    .crop-box { grid-column: 1 / -1; background: #160f0c; color: var(--cream); border-radius: 18px; padding: 14px; display: none; flex-direction: column; gap: 10px; }
+    .crop-box.open { display: flex; }
+    .crop-stage { width: 100%; height: 290px; border-radius: 14px; overflow: hidden; background: #0b0705; position: relative; touch-action: none; display: flex; align-items: center; justify-content: center; }
+    .crop-grid-overlay { position: absolute; inset: 0; pointer-events: none; background-image: linear-gradient(to right, rgba(255,255,255,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(255,255,255,0.22) 1px, transparent 1px); background-size: 33.33% 33.33%; border: 1.5px solid rgba(242, 184, 87, 0.85); }
+    .crop-stage img { max-width: 100%; max-height: 100%; object-fit: contain; user-select: none; -webkit-user-drag: none; transform-origin: center center; }
+    .crop-controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+    .crop-controls label { font-size: 0.78rem; display: flex; align-items: center; gap: 6px; }
+    .thumb-preview { width: 96px; height: 96px; object-fit: contain; background: #160f0c; border-radius: 12px; border: 1px solid var(--line); margin-top: 6px; }
+    .multi-preview { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+    .multi-preview img { width: 68px; height: 68px; object-fit: cover; border-radius: 10px; border: 1px solid var(--line); }
+    .custom-row { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; align-items: center; }
+    .sticker-picker { display: flex; gap: 6px; flex-wrap: wrap; }
+    .sticker-opt { border: 1px solid var(--line); background: var(--cream); border-radius: 999px; padding: 5px 10px; font-size: 0.78rem; cursor: pointer; font-weight: 700; }
+    .sticker-opt.active { background: var(--sienna); color: #fffdf8; border-color: var(--sienna); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <img class="brand-avatar" src="./40259.jpg" alt="DOJE" />
+      <h1>DOJE</h1>
+      <span>2027 Archive</span>
+    </div>
+    <div class="header-actions">
+      <button class="btn" id="exportBtn" type="button">Export JSON</button>
+      <label class="btn" style="cursor:pointer;">Import <input type="file" id="importInput" accept="application/json" hidden /></label>
+      <button class="btn btn-primary" id="addBtn" type="button">+ Add Entry</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="viewfinder">
+      <div class="section-heading">
+        <span class="section-emoji" id="sectionEmoji">☀️</span>
+        <div class="letter-tiles" id="sectionTiles"></div>
+      </div>
+      <div class="vf-meta"><span class="rec-dot"></span><strong id="sectionCounter">DOJE Tracker</strong></div>
+    </section>
+
+    <div id="filterBar" class="filter-bar" style="display:none;"></div>
+    <div id="statsContainer" class="stats-grid"></div>
+    <div id="monthsContainer" class="months-strip" style="display:none;"></div>
+    <div id="bucketBanner" style="display:none;"></div>
+    <div id="contentContainer" class="cards-grid"></div>
+  </main>
+
+  <nav class="bottom-nav" id="bottomNav"></nav>
+
+  <div class="modal-backdrop" id="entryModal" aria-hidden="true">
+    <form class="modal-card" id="entryForm">
+      <div class="modal-head">
+        <strong id="modalTitle">New Entry</strong>
+        <button type="button" class="btn btn-ghost" id="closeModalBtn">✕</button>
+      </div>
+      <div class="modal-body" id="modalFields"></div>
+
+      <div class="crop-box" id="cropBox">
+        <div class="crop-controls">
+          <strong>Frame &amp; Resize Image</strong>
+          <select id="cropRatio" style="background:#2a1811;color:#fbf6ec;border-radius:10px;padding:6px 10px;">
+            <option value="free">Free Size (Open)</option>
+            <option value="1">Square (1:1)</option>
+            <option value="0.75">Poster / 3:4</option>
+            <option value="1.333">4:3 Frame</option>
+            <option value="1.777">Widescreen (16:9)</option>
+          </select>
+        </div>
+        <div class="crop-stage" id="cropStage">
+          <img id="cropImg" alt="Crop preview" />
+          <div class="crop-grid-overlay"></div>
+        </div>
+        <div class="crop-controls">
+          <label>Zoom <input type="range" id="cropZoom" min="0.5" max="3" step="0.05" value="1" /></label>
+          <label>Max Size
+            <select id="cropSize" style="background:#2a1811;color:#fbf6ec;border-radius:10px;padding:6px 10px;">
+              <option value="640">Compact (640px)</option>
+              <option value="900" selected>Balanced (900px)</option>
+              <option value="1200">Crisp (1200px)</option>
+            </select>
+          </label>
+          <div style="display:flex;gap:8px;">
+            <button type="button" class="btn btn-ghost" id="resetCropBtn">Fit</button>
+            <button type="button" class="btn btn-ghost" id="cancelCropBtn">Cancel</button>
+            <button type="button" class="btn btn-primary" id="applyCropBtn">Apply Frame</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-foot">
+        <button type="button" class="btn btn-ghost" id="cancelModalBtn">Cancel</button>
+        <button type="submit" class="btn btn-primary">Save</button>
+      </div>
+    </form>
+  </div>
+
+  <div class="modal-backdrop" id="detailModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-head">
+        <strong id="detailTitle">Details</strong>
+        <button type="button" class="btn btn-ghost" id="closeDetailBtn">✕</button>
+      </div>
+      <div class="modal-body" id="detailBody" style="display:flex;flex-direction:column;gap:10px;"></div>
+      <div class="modal-foot" id="detailFoot"></div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "doje_2027_archive_v13";
+    const SPOTIFY_TOKEN_KEY = "doje_spotify_auth_v1";
+    const SPOTIFY_VERIFIER_KEY = "doje_spotify_pkce_verifier_v1";
+    const todayISO = () => new Date().toISOString().slice(0, 10);
+
+    const SECTIONS = [
+      { id: "overview", label: "Overview", emoji: "☀️" },
+      { id: "schedule", label: "Schedule", emoji: "🗓️" },
+      { id: "mood_grid", label: "Mood Grid", emoji: "🎨" },
+      { id: "music", label: "Music", emoji: "🎧" },
+      { id: "series", label: "Series", emoji: "📺" },
+      { id: "movies", label: "Movies", emoji: "🎬" },
+      { id: "books", label: "Books", emoji: "📚" },
+      { id: "good_events", label: "Good Moments", emoji: "✨" },
+      { id: "bad_events", label: "Bad Moments", emoji: "🌧️" },
+      { id: "birthdays", label: "Birthdays", emoji: "🎂" },
+      { id: "photos", label: "Photos", emoji: "📷" },
+      { id: "feelings", label: "Feelings", emoji: "🫧" },
+      { id: "dreams", label: "Dreams", emoji: "🌙" },
+      { id: "journal", label: "Journal", emoji: "📓" },
+      { id: "quotes", label: "Quotes", emoji: "❝" },
+      { id: "figures", label: "Figures", emoji: "🌟" },
+      { id: "sports", label: "Sports", emoji: "🏃‍♀️" }
+    ];
+
+    const MONTH_NAMES = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+    const WEEKDAYS = ["SUN","MON","TUE","WED","THU","FRI","SAT"];
+
+    const DEFAULT_MOODS = [
+      { id: "happy", name: "Happy", color: "#f2b857" },
+      { id: "calm", name: "Calm", color: "#8e9b90" },
+      { id: "focused", name: "Focused", color: "#3d6b78" },
+      { id: "tired", name: "Tired", color: "#8d7b9e" },
+      { id: "stressed", name: "Stressed", color: "#9c3d26" },
+      { id: "grateful", name: "Grateful", color: "#d47a93" }
+    ];
+
+    const JOURNAL_THEMES = [
+      { id: "scrapbook", label: "Scrapbook" },
+      { id: "film", label: "Film & Camera" },
+      { id: "vinyl", label: "Vinyl Rotation" },
+      { id: "disco", label: "Disco Cherry" },
+      { id: "sunlit", label: "Sunlit Arabic" }
+    ];
+    const STICKER_OPTIONS = ["🎟️ Ticket", "🎞️ Film Strip", "💿 Vinyl", "🍒 Cherry", "☀️ Sun", "⭐ Stars", "💌 Postcard", "📷 Digi Cam"];
+
+    const WATCH_MODES = [{ value: "Cinema", label: "Cinema", icon: "🎟️" }, { value: "Home", label: "Home", icon: "🛋️" }, { value: "Friend's Place", label: "Friend's Place", icon: "🏡" }];
+    const BOOK_FORMATS = [{ value: "Paperback", label: "Paperback", icon: "📖" }, { value: "E-book", label: "E-book", icon: "📲" }, { value: "Audiobook", label: "Audiobook", icon: "🎧" }, { value: "PDF", label: "PDF", icon: "📄" }];
+    const SPORT_TYPES = [{ value: "Walking", label: "Walking", icon: "🚶‍♀️" }, { value: "Cycling", label: "Cycling", icon: "🚴‍♀️" }, { value: "Other Sports", label: "Other Sports", icon: "🏅" }];
+
+    const SCHEMAS = {
+      music: [
+        { name: "title", label: "Track / Album", type: "text", required: true },
+        { name: "artist", label: "Artist", type: "text", required: true },
+        { name: "album", label: "Album Name", type: "text" },
+        { name: "minutes", label: "Minutes Listened", type: "number" },
+        { name: "plays", label: "Plays Count", type: "number" },
+        { name: "vibe", label: "Mood / Vibe Tag", type: "text" },
+        { name: "playedDate", label: "Date", type: "date" },
+        { name: "playedHour", label: "Hour (0–23)", type: "number" },
+        { name: "cover", label: "Cover Image", type: "image", defaultRatio: "1", lockRatio: true },
+        { name: "rating", label: "Rating (0–5 Stars, Quarter Steps)", type: "rating5", full: true },
+        { name: "notes", label: "Vibe / Notes", type: "textarea", full: true }
+      ],
+      series: [
+        { name: "title", label: "Series Name", type: "text", required: true },
+        { name: "poster", label: "Poster Image (3:4)", type: "image", defaultRatio: "0.75", lockRatio: true },
+        { name: "rating", label: "Rating (0–5 Stars, Quarter Steps)", type: "rating5", full: true },
+        { name: "favActors", label: "Favorite Actors", type: "text" },
+        { name: "bestChars", label: "Best Characters", type: "text" },
+        { name: "worstChars", label: "Worst Characters", type: "text" },
+        { name: "bestMoment", label: "Best Moment", type: "text" },
+        { name: "worstMoment", label: "Worst Moment", type: "text" },
+        { name: "watchedWhenWho", label: "When & With Whom", type: "text" },
+        { name: "startDate", label: "Date Started", type: "date" },
+        { name: "endDate", label: "Date Finished", type: "date" },
+        { name: "notes", label: "Expression / Notes", type: "textarea", full: true }
+      ],
+      movies: [
+        { name: "title", label: "Movie Name", type: "text", required: true },
+        { name: "poster", label: "Poster Image (3:4)", type: "image", defaultRatio: "0.75", lockRatio: true },
+        { name: "whereWatched", label: "How I Watched It", type: "choice_cards", choices: WATCH_MODES, full: true },
+        { name: "watchedDate", label: "When I Watched It", type: "date" },
+        { name: "rating", label: "Rating (0–5 Stars, Quarter Steps)", type: "rating5", full: true },
+        { name: "favActors", label: "Favorite Actors", type: "text" },
+        { name: "bestChars", label: "Best Characters", type: "text" },
+        { name: "worstChars", label: "Worst Characters", type: "text" },
+        { name: "bestMoment", label: "Best Moment", type: "text" },
+        { name: "worstMoment", label: "Worst Moment", type: "text" },
+        { name: "watchedWhenWho", label: "With Whom", type: "text" },
+        { name: "notes", label: "Expression / Notes", type: "textarea", full: true }
+      ],
+      books: [
+        { name: "title", label: "Book Title", type: "text", required: true },
+        { name: "author", label: "Author", type: "text" },
+        { name: "cover", label: "Cover Image (3:4)", type: "image", defaultRatio: "0.75" },
+        { name: "format", label: "How I Read It", type: "choice_cards", choices: BOOK_FORMATS, full: true },
+        { name: "rating", label: "Rating (0–5 Stars, Quarter Steps)", type: "rating5", full: true },
+        { name: "bestChars", label: "Best Characters", type: "text" },
+        { name: "worstChars", label: "Worst Characters", type: "text" },
+        { name: "bestMoment", label: "Best Moment", type: "text" },
+        { name: "worstMoment", label: "Worst Moment", type: "text" },
+        { name: "startDate", label: "Date Started", type: "date" },
+        { name: "endDate", label: "Date Finished", type: "date" },
+        { name: "quotes", label: "Quotes", type: "textarea", full: true },
+        { name: "notes", label: "Expression / Notes", type: "textarea", full: true }
+      ],
+      good_events: [{ name: "title", label: "Event Title", type: "text", required: true }, { name: "photos", label: "Photos (Up to 5)", type: "multi_image", maxFiles: 5, full: true }, { name: "notes", label: "Details", type: "textarea", full: true }],
+      bad_events: [{ name: "title", label: "Event Title", type: "text", required: true }, { name: "notes", label: "Details", type: "textarea", full: true }],
+      birthdays: [{ name: "title", label: "Person's Name", type: "text", required: true }, { name: "photo", label: "Photo (1:1)", type: "image", defaultRatio: "1", lockRatio: true }, { name: "birthday", label: "Birth Date", type: "date", required: true }],
+      photos: [{ name: "photo", label: "Photo (Camera or Gallery, Free Size)", type: "image", required: true, defaultRatio: "free", allowCamera: true, full: true }, { name: "photoDate", label: "Photo Date (Auto-Groups Week & Month)", type: "date", required: true }, { name: "location", label: "Location", type: "text" }, { name: "withWhom", label: "With Whom (Optional)", type: "text" }, { name: "title", label: "Caption (Optional)", type: "text" }],
+      feelings: [{ name: "mood", label: "Feeling / Mood", type: "text", required: true }, { name: "entryDate", label: "Date (Auto-Groups Week & Month)", type: "date", required: true }, { name: "notes", label: "Reflection", type: "textarea", full: true }],
+      dreams: [{ name: "title", label: "Dream Title", type: "text", required: true }, { name: "notes", label: "Write Your Dream", type: "textarea", full: true }, { name: "voiceNote", label: "Voice Note (Record or Upload)", type: "voice_note", full: true }],
+      journal: [
+        { name: "title", label: "Entry Title", type: "text", required: true },
+        { name: "createdAt", label: "Date", type: "date" },
+        { name: "theme", label: "Page Theme", type: "select", options: JOURNAL_THEMES },
+        { name: "stickers", label: "Stickers", type: "sticker_picker", full: true },
+        { name: "photos", label: "Photos (Up to 4)", type: "multi_image", maxFiles: 4, full: true },
+        { name: "notes", label: "Journal Entry", type: "textarea", full: true }
+      ],
+      quotes: [{ name: "title", label: "Quote", type: "textarea", required: true, full: true }, { name: "source", label: "Source / Author", type: "text" }],
+      figures: [{ name: "title", label: "Name", type: "text", required: true }, { name: "photo", label: "Photo (Choose Size)", type: "image", defaultRatio: "1" }, { name: "birthday", label: "Birth Date", type: "date" }, { name: "role", label: "Role / Profession", type: "text" }, { name: "likes", label: "Things I Like", type: "textarea" }, { name: "dislikes", label: "Things I Dislike", type: "textarea" }, { name: "extra", label: "Extra Notes", type: "textarea", full: true }, { name: "customFields", label: "Custom Fields", type: "custom_fields", full: true }],
+      sports: [{ name: "sportType", label: "Sport Type", type: "choice_cards", choices: SPORT_TYPES, full: true }, { name: "duration", label: "Duration (minutes)", type: "number" }, { name: "withWhom", label: "With Whom", type: "text" }, { name: "notes", label: "Notes", type: "textarea", full: true }]
+    };
+
+    const emptyState = () => ({
+      scheduleTasks: {},
+      moodPalette: DEFAULT_MOODS.map(m => ({ ...m })),
+      moodEntries: {},
+      bookBuyList: [],
+      music: [],
+      subscribedArtists: [],
+      spotifyConfig: { clientId: "", redirectUri: "" },
+      spotifyCache: {
+        profile: null,
+        nowPlaying: null,
+        recent: [],
+        topArtists: [],
+        topTracks: [],
+        followedArtists: [],
+        albums: [],
+        timeRange: "short_term",
+        lastSync: ""
+      },
+      series: [], movies: [], books: [], good_events: [], bad_events: [],
+      birthdays: [], photos: [], feelings: [], dreams: [], journal: [],
+      quotes: [], figures: [], sports: []
+    });
+
+    let state = emptyState();
+    try {
+      const saved = JSON.parse(
+        localStorage.getItem(STORAGE_KEY) ||
+        localStorage.getItem("doje_2027_archive_v12") ||
+        localStorage.getItem("doje_2027_archive_v11") ||
+        "null"
+      );
+      if (saved) state = { ...emptyState(), ...saved };
+      if (!state.spotifyConfig) state.spotifyConfig = { clientId: "", redirectUri: "" };
+      if (!state.spotifyCache) state.spotifyCache = emptyState().spotifyCache;
+      if (!Array.isArray(state.music)) state.music = [];
+      if (!Array.isArray(state.subscribedArtists)) state.subscribedArtists = [];
+    } catch (_) {}
+
+    const nowDate = new Date();
+    let calYear = nowDate.getFullYear();
+    let calMonth = nowDate.getMonth();
+    let activeTaskDateKey = null;
+    let journalSpreadIndex = 0;
+
+    let activeSection = "overview";
+    let booksTab = "Shelf";
+    let musicTab = "Dashboard";
+    let moodYear = 2027;
+    let selectedMoodId = state.moodPalette[0]?.id || "happy";
+    let moodPaintMode = true;
+    let editingMoodCellKey = null;
+
+    let bucketTab = "All";
+    let openBucketKey = null;
+    let editingId = null;
+    let draftCustomFields = [];
+    let draftMultiPhotos = [];
+    let draftStickers = [];
+    let draftRating = 0;
+    let draftChoices = {};
+    let draftVoiceData = "";
+    let mediaRecorder = null;
+    let audioChunks = [];
+
+    let activeCropField = null;
+    let cropPan = { x: 0, y: 0 };
+    let cropDragging = false;
+    let dragStart = { x: 0, y: 0 };
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); return true; }
+      catch (_) { alert("Storage full — try exporting JSON."); return false; }
+    }
+    const makeId = () => "id_" + Date.now().toString(36) + "_" + Math.random().toString(36).slice(2, 7);
+    const pad2 = (n) => String(n).padStart(2, "0");
+    const dateKey = (y, m0, d) => `${y}-${pad2(m0 + 1)}-${pad2(d)}`;
+    const daysInMonth = (year, month1to12) => new Date(year, month1to12, 0).getDate();
+    const getMoodById = (id) => state.moodPalette.find(m => m.id === id) || null;
+
+    function formatStars(val) {
+      const n = Math.max(0, Math.min(5, Number(val) || 0));
+      const full = Math.floor(n), rem = n - full;
+      let s = "★".repeat(full);
+      if (rem >= 0.75) s += "¾"; else if (rem >= 0.5) s += "½"; else if (rem >= 0.25) s += "¼";
+      return `${s || "☆"} (${n}/5)`;
+    }
+
+    function birthdayInfo(dateStr) {
+      if (!dateStr) return { age: "-", daysLeft: "-" };
+      const now = new Date(), [y, m, d] = dateStr.split("-").map(Number);
+      if (!y || !m || !d) return { age: "-", daysLeft: "-" };
+      let age = now.getFullYear() - y;
+      const hadBday = (now.getMonth() + 1 > m) || (now.getMonth() + 1 === m && now.getDate() >= d);
+      if (!hadBday) age--;
+      const next = new Date(now.getFullYear(), m - 1, d);
+      const todayStart = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      if (next < todayStart) next.setFullYear(now.getFullYear() + 1);
+      const daysLeft = Math.round((next - todayStart) / 86400000);
+      return { age: Math.max(0, age), daysLeft: daysLeft === 0 ? "Today!" : `${daysLeft}d` };
+    }
+
+    function isoWeekNumber(dateStr) {
+      const d = new Date((dateStr || todayISO()) + "T00:00:00");
+      const target = new Date(d.valueOf());
+      const dayNr = (d.getDay() + 6) % 7;
+      target.setDate(target.getDate() - dayNr + 3);
+      const firstThursday = target.valueOf();
+      target.setMonth(0, 1);
+      if (target.getDay() !== 4) target.setMonth(0, 1 + ((4 - target.getDay()) + 7) % 7);
+      const week = 1 + Math.ceil((firstThursday - target) / 604800000);
+      return { year: d.getFullYear(), week, label: `Week ${pad2(week)}`, key: `${d.getFullYear()}-W${pad2(week)}` };
+    }
+
+    function renderTiles(text) {
+      const chars = (text.toUpperCase().replace(/[^A-Z0-9]/g, "") || "DOJE").split("");
+      document.getElementById("sectionTiles").innerHTML = chars.map(c => `<span class="tile">${c}</span>`).join("");
+    }
+
+    function renderNav() {
+      const nav = document.getElementById("bottomNav");
+      nav.innerHTML = SECTIONS.map(s =>
+        `<button class="nav-item ${s.id === activeSection ? "active" : ""}" data-sec="${s.id}" type="button">${s.emoji} ${s.label}</button>`
+      ).join("");
+      nav.querySelectorAll("button").forEach(btn => btn.onclick = () => {
+        activeSection = btn.dataset.sec; bucketTab = "All"; openBucketKey = null;
+        if (activeSection === "schedule") { const t = new Date(); calYear = t.getFullYear(); calMonth = t.getMonth(); }
+        render();
+      });
+    }
+
+    // Spotify PKCE Auth & API
+    function getSpotifyAuth() {
+      try { return JSON.parse(localStorage.getItem(SPOTIFY_TOKEN_KEY) || "null"); } catch (_) { return null; }
+    }
+    function setSpotifyAuth(obj) {
+      if (obj) localStorage.setItem(SPOTIFY_TOKEN_KEY, JSON.stringify(obj));
+      else localStorage.removeItem(SPOTIFY_TOKEN_KEY);
+    }
+    function defaultRedirectUri() { return window.location.origin + window.location.pathname; }
+
+    window.connectSpotifyPKCE = async () => {
+      const clientId = (document.getElementById("spClientId")?.value || state.spotifyConfig.clientId || "").trim();
+      const redirectUri = (document.getElementById("spRedirectUri")?.value || state.spotifyConfig.redirectUri || defaultRedirectUri()).trim();
+      if (!clientId) { alert("Enter your Spotify Client ID first."); return; }
+      state.spotifyConfig = { clientId, redirectUri };
+      saveState();
+
+      const arr = new Uint8Array(32);
+      crypto.getRandomValues(arr);
+      const verifier = Array.from(arr, b => b.toString(16).padStart(2, "0")).join("");
+      localStorage.setItem(SPOTIFY_VERIFIER_KEY, verifier);
+
+      const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(verifier));
+      const challenge = btoa(String.fromCharCode(...new Uint8Array(digest)))
+        .replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+
+      const params = new URLSearchParams({
+        client_id: clientId,
+        response_type: "code",
+        redirect_uri: redirectUri,
+        code_challenge_method: "S256",
+        code_challenge: challenge,
+        scope: "user-read-private user-read-currently-playing user-read-playback-state user-modify-playback-state user-read-recently-played user-top-read user-follow-read user-library-read"
+      });
+      window.location.href = "https://accounts.spotify.com/authorize?" + params.toString();
+    };
+
+    async function refreshSpotifyToken() {
+      const auth = getSpotifyAuth();
+      const clientId = state.spotifyConfig.clientId;
+      if (!auth?.refresh_token || !clientId) return null;
+      const res = await fetch("https://accounts.spotify.com/api/token", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({ client_id: clientId, grant_type: "refresh_token", refresh_token: auth.refresh_token })
+      });
+      if (!res.ok) return null;
+      const data = await res.json();
+      const updated = { access_token: data.access_token, refresh_token: data.refresh_token || auth.refresh_token, expires_at: Date.now() + (data.expires_in || 3600) * 1000 };
+      setSpotifyAuth(updated);
+      return updated;
+    }
+
+    async function spotifyFetch(path, options = {}) {
+      let auth = getSpotifyAuth();
+      if (!auth?.access_token) throw new Error("Not connected to Spotify");
+      if (auth.expires_at && Date.now() > auth.expires_at - 30000) {
+        auth = await refreshSpotifyToken();
+        if (!auth?.access_token) throw new Error("Session expired");
+      }
+      const res = await fetch("https://api.spotify.com/v1" + path, { ...options, headers: { Authorization: `Bearer ${auth.access_token}`, ...(options.headers || {}) } });
+      if (res.status === 401) {
+        auth = await refreshSpotifyToken();
+        if (!auth?.access_token) throw new Error("Unauthorized");
+        return fetch("https://api.spotify.com/v1" + path, { ...options, headers: { Authorization: `Bearer ${auth.access_token}`, ...(options.headers || {}) } });
+      }
+      return res;
+    }
+
+    window.syncSpotifyNow = async () => {
+      try {
+        const timeRange = state.spotifyCache.timeRange || "short_term";
+        const [meRes, nowRes, recRes, topArtRes, topTrkRes, folRes, albRes] = await Promise.all([
+          spotifyFetch("/me"),
+          spotifyFetch("/me/player/currently-playing"),
+          spotifyFetch("/me/player/recently-played?limit=20"),
+          spotifyFetch(`/me/top/artists?time_range=${timeRange}&limit=10`),
+          spotifyFetch(`/me/top/tracks?time_range=${timeRange}&limit=10`),
+          spotifyFetch("/me/following?type=artist&limit=20"),
+          spotifyFetch("/me/albums?limit=12")
+        ]);
+
+        if (meRes.ok) {
+          const me = await meRes.json();
+          state.spotifyCache.profile = { name: me.display_name || me.id, product: me.product || "premium", followers: me.followers?.total || 0 };
+        }
+        if (nowRes.status === 200) {
+          const np = await nowRes.json();
+          state.spotifyCache.nowPlaying = np?.item ? {
+            title: np.item.name,
+            artist: (np.item.artists || []).map(a => a.name).join(", "),
+            album: np.item.album?.name || "",
+            cover: np.item.album?.images?.[0]?.url || "",
+            isPlaying: !!np.is_playing
+          } : null;
+        } else { state.spotifyCache.nowPlaying = null; }
+
+        if (recRes.ok) {
+          const r = await recRes.json();
+          state.spotifyCache.recent = (r.items || []).map(it => ({
+            id: it.track?.id + "_" + it.played_at,
+            title: it.track?.name || "Track",
+            artist: (it.track?.artists || []).map(a => a.name).join(", "),
+            album: it.track?.album?.name || "",
+            minutes: Math.max(1, Math.round((it.track?.duration_ms || 180000) / 60000)),
+            playedDate: (it.played_at || todayISO()).slice(0, 10),
+            playedHour: it.played_at ? new Date(it.played_at).getHours() : new Date().getHours(),
+            cover: it.track?.album?.images?.[0]?.url || ""
+          }));
+        }
+        if (topArtRes.ok) {
+          const ta = await topArtRes.json();
+          state.spotifyCache.topArtists = (ta.items || []).map(a => ({ name: a.name, genres: (a.genres || []).slice(0, 2).join(", "), popularity: a.popularity || 0 }));
+        }
+        if (topTrkRes.ok) {
+          const tt = await topTrkRes.json();
+          state.spotifyCache.topTracks = (tt.items || []).map(t => ({ title: t.name, artist: (t.artists || []).map(a => a.name).join(", "), album: t.album?.name || "", cover: t.album?.images?.[0]?.url || "" }));
+        }
+        if (folRes.ok) {
+          const f = await folRes.json();
+          state.spotifyCache.followedArtists = (f.artists?.items || []).map(a => ({ name: a.name, genres: (a.genres || []).slice(0, 2).join(", ") }));
+        }
+        if (albRes.ok) {
+          const al = await albRes.json();
+          state.spotifyCache.albums = (al.items || []).map(x => ({
+            name: x.album?.name || "Album",
+            artist: (x.album?.artists || []).map(a => a.name).join(", "),
+            cover: x.album?.images?.[0]?.url || "",
+            year: (x.album?.release_date || "").slice(0, 4)
+          }));
+        }
+        state.spotifyCache.lastSync = new Date().toLocaleString();
+        saveState();
+        render();
+      } catch (err) { alert("Spotify sync failed: " + err.message); }
+    };
+
+    window.spotifyPlaybackAction = async (action) => {
+      try {
+        const method = action === "play" || action === "pause" ? "PUT" : "POST";
+        const path = action === "play" ? "/me/player/play" : action === "pause" ? "/me/player/pause" : action === "next" ? "/me/player/next" : "/me/player/previous";
+        await spotifyFetch(path, { method });
+        setTimeout(() => window.syncSpotifyNow(), 500);
+      } catch (err) { alert("Playback control requires an active Spotify Premium device: " + err.message); }
+    };
+
+    window.setSpotifyTimeRange = (range) => { state.spotifyCache.timeRange = range; saveState(); if (getSpotifyAuth()?.access_token) window.syncSpotifyNow(); else render(); };
+    window.disconnectSpotify = () => { setSpotifyAuth(null); state.spotifyCache.profile = null; state.spotifyCache.nowPlaying = null; saveState(); render(); };
+
+    window.saveRecentToArchive = (idx) => {
+      const it = state.spotifyCache.recent?.[idx];
+      if (!it) return;
+      state.music.unshift({ id: makeId(), title: it.title, artist: it.artist, album: it.album || "", minutes: it.minutes || 3, plays: 1, vibe: "Spotify", playedDate: it.playedDate || todayISO(), playedHour: it.playedHour ?? 12, cover: it.cover || "", rating: 4.5, notes: "" });
+      saveState(); alert("Saved to Music Archive!"); render();
+    };
+
+    window.addSubscribedArtist = () => {
+      const inp = document.getElementById("subArtistInput");
+      const name = (inp?.value || "").trim();
+      if (!name) return;
+      if (!state.subscribedArtists.includes(name)) state.subscribedArtists.unshift(name);
+      saveState(); render();
+    };
+    window.removeSubscribedArtist = (name) => {
+      state.subscribedArtists = state.subscribedArtists.filter(x => x !== name);
+      saveState(); render();
+    };
+
+    window.importSpotifyExportFile = async (input) => {
+      const file = input.files?.[0]; if (!file) return;
+      const text = await file.text(); let added = 0;
+      try {
+        const parsed = JSON.parse(text);
+        const rows = Array.isArray(parsed) ? parsed : (parsed.items || []);
+        for (const r of rows.slice(0, 150)) {
+          const title = r.master_metadata_track_name || r.trackName || r.title || "";
+          const artist = r.master_metadata_album_artist_name || r.artistName || r.artist || "Unknown Artist";
+          const album = r.master_metadata_album_album_name || r.albumName || r.album || "";
+          const ms = Number(r.ms_played || r.durationMs || 0);
+          const minutes = ms ? Math.max(1, Math.round(ms / 60000)) : Number(r.minutes || 3);
+          const ts = String(r.ts || r.endTime || r.date || todayISO());
+          const playedDate = ts.slice(0, 10);
+          const playedHour = ts.includes("T") ? new Date(ts).getHours() : 12;
+          if (title) { state.music.unshift({ id: makeId(), title, artist, album, minutes, plays: 1, vibe: "Imported", playedDate, playedHour, rating: 4, notes: "Imported Spotify export" }); added++; }
+        }
+      } catch (_) {
+        const lines = text.split(/\r?\n/).filter(Boolean);
+        for (const line of lines.slice(1, 151)) {
+          const parts = line.split(",").map(s => s.replace(/^"|"$/g, "").trim());
+          if (parts[0]) { state.music.unshift({ id: makeId(), title: parts[0], artist: parts[1] || "Unknown", album: parts[2] || "", minutes: Number(parts[3]) || 3, plays: 1, vibe: "CSV", playedDate: parts[4] || todayISO(), playedHour: 12, rating: 4, notes: "Imported CSV" }); added++; }
+        }
+      }
+      if (added) saveState();
+      alert(`Imported ${added} Spotify entries.`); render();
+    };
+
+    (async function handleSpotifyCallback() {
+      const url = new URL(window.location.href);
+      const code = url.searchParams.get("code");
+      if (!code) return;
+      const verifier = localStorage.getItem(SPOTIFY_VERIFIER_KEY);
+      const { clientId, redirectUri } = state.spotifyConfig;
+      if (!verifier || !clientId) return;
+      try {
+        const res = await fetch("https://accounts.spotify.com/api/token", {
+          method: "POST",
+          headers: { "Content-Type": "application/x-www-form-urlencoded" },
+          body: new URLSearchParams({ client_id: clientId, grant_type: "authorization_code", code, redirect_uri: redirectUri || defaultRedirectUri(), code_verifier: verifier })
+        });
+        if (res.ok) {
+          const data = await res.json();
+          setSpotifyAuth({ access_token: data.access_token, refresh_token: data.refresh_token || "", expires_at: Date.now() + (data.expires_in || 3600) * 1000 });
+          localStorage.removeItem(SPOTIFY_VERIFIER_KEY);
+          window.history.replaceState({}, document.title, window.location.pathname);
+          activeSection = "music";
+          await window.syncSpotifyNow();
+        }
+      } catch (_) {}
+    })();
+
+    window.setMusicTab = (t) => { musicTab = t; render(); };
+
+    window.sendMusicToJournal = (id) => {
+      const m = state.music.find(x => x.id === id); if (!m) return;
+      state.journal.unshift({ id: makeId(), title: `${m.title} — ${m.artist}`, createdAt: m.playedDate || todayISO(), theme: "vinyl", stickers: ["💿 Vinyl", "⭐ Stars"], photos: m.cover ? [m.cover] : [], notes: `Spotify • ${m.album || ""} • ${m.minutes || 0} min\n${m.notes || ""}` });
+      saveState(); alert("Added to Journal!");
+    };
+
+    function computeStreakDays(items) {
+      const set = new Set(items.map(m => m.playedDate || m.createdAt).filter(Boolean));
+      let streak = 0;
+      const cur = new Date();
+      for (let i = 0; i < 365; i++) {
+        const k = cur.toISOString().slice(0, 10);
+        if (set.has(k)) { streak++; cur.setDate(cur.getDate() - 1); }
+        else break;
+      }
+      return streak;
+    }
+
+    function renderMusicSection(contentEl, statsEl, counterEl) {
+      const auth = getSpotifyAuth(), connected = Boolean(auth?.access_token), sp = state.spotifyCache || {};
+      const thisMonthPrefix = todayISO().slice(0, 7);
+      const totalMins = state.music.reduce((acc, m) => acc + (Number(m.minutes) || 0), 0);
+      const monthMins = state.music.filter(m => (m.playedDate || m.createdAt || "").startsWith(thisMonthPrefix)).reduce((acc, m) => acc + (Number(m.minutes) || 0), 0);
+      const streak = computeStreakDays(state.music);
+
+      // Top 5 songs of the month (aggregate by title+artist)
+      const monthSongMap = {};
+      state.music.filter(m => (m.playedDate || m.createdAt || "").startsWith(thisMonthPrefix)).forEach(m => {
+        const key = `${m.title} — ${m.artist || ""}`;
+        if (!monthSongMap[key]) monthSongMap[key] = { label: key, plays: 0, mins: 0 };
+        monthSongMap[key].plays += Math.max(1, Number(m.plays) || 1);
+        monthSongMap[key].mins += Number(m.minutes) || 0;
+      });
+      const top5MonthTracks = Object.values(monthSongMap).sort((a, b) => (b.plays - a.plays) || (b.mins - a.mins)).slice(0, 5);
+
+      // Albums aggregation (Archive + Spotify)
+      const albumMap = {};
+      state.music.forEach(m => {
+        if (!m.album) return;
+        const k = `${m.album}__${m.artist || ""}`;
+        if (!albumMap[k]) albumMap[k] = { name: m.album, artist: m.artist || "", cover: m.cover || "", mins: 0 };
+        albumMap[k].mins += Number(m.minutes) || 3;
+      });
+      (sp.albums || []).forEach(al => {
+        const k = `${al.name}__${al.artist || ""}`;
+        if (!albumMap[k]) albumMap[k] = { name: al.name, artist: al.artist || "", cover: al.cover || "", mins: 0 };
+      });
+      const albumsList = Object.values(albumMap);
+
+      // Subscribed / followed artists
+      const followedNames = new Set([
+        ...(state.subscribedArtists || []),
+        ...(sp.followedArtists || []).map(a => a.name)
+      ]);
+
+      // Peak hour
+      const hourCounts = Array(24).fill(0);
+      state.music.forEach(m => { const h = Number(m.playedHour); if (h >= 0 && h < 24) hourCounts[h] += (Number(m.minutes) || 1); });
+      const peakHour = hourCounts.indexOf(Math.max(...hourCounts));
+      const peakLabel = hourCounts[peakHour] > 0 ? `${pad2(peakHour)}:00` : "-";
+
+      counterEl.textContent = `DOJE Music • ${monthMins} min this month • ${streak}d streak`;
+      statsEl.innerHTML = `
+        <div class="stat-card"><div class="stat-label">Minutes (Month)</div><div class="stat-value">${monthMins}</div></div>
+        <div class="stat-card"><div class="stat-label">Total Minutes</div><div class="stat-value">${totalMins}</div></div>
+        <div class="stat-card"><div class="stat-label">Albums</div><div class="stat-value">${albumsList.length}</div></div>
+        <div class="stat-card"><div class="stat-label">Followed Artists</div><div class="stat-value">${followedNames.size}</div></div>
+        <div class="stat-card"><div class="stat-label">Streak</div><div class="stat-value">${streak}d</div></div>
+      `;
+
+      const np = sp.nowPlaying, prof = sp.profile, range = sp.timeRange || "short_term";
+      let bodyHTML = "";
+
+      if (musicTab === "Albums") {
+        bodyHTML = albumsList.length
+          ? `<div class="album-grid">${albumsList.map(al => `<div class="album-tile">${al.cover ? `<img src="${al.cover}" alt="${al.name}" />` : `<div class="poster-placeholder" style="aspect-ratio:1/1;border-radius:12px;">${al.name}</div>`}<strong>${al.name}</strong><small style="opacity:.72;">${al.artist}</small>${al.mins ? `<span class="sticker">${al.mins} min</span>` : ""}</div>`).join("")}</div>`
+          : `<p class="meta">No albums yet. Add an album name in "+ Add Entry" or sync Spotify.</p>`;
+      } else if (musicTab === "Artists") {
+        bodyHTML = `
+          <div class="insight-box">
+            <h3 class="card-title">Subscribed &amp; Followed Artists</h3>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px;">
+              <input id="subArtistInput" placeholder="Add artist name..." style="flex:1;min-width:180px;border:1px solid var(--line);background:#fffdf8;border-radius:12px;padding:8px 12px;" />
+              <button class="btn btn-primary" type="button" onclick="addSubscribedArtist()">+ Follow</button>
+            </div>
+            <div class="following-chips">
+              ${Array.from(followedNames).length ? Array.from(followedNames).map(name => {
+                const isManual = state.subscribedArtists.includes(name);
+                return `<span class="follow-pill">★ ${name} ${isManual ? `<button type="button" style="border:0;background:transparent;cursor:pointer;color:var(--danger);font-weight:800;" onclick="removeSubscribedArtist('${name.replace(/'/g, "\\'")}')">✕</button>` : ""}</span>`;
+              }).join("") : `<p class="meta">No followed artists yet. Sync Spotify or add one above.</p>`}
+            </div>
+          </div>
+          <div class="insight-box"><h3 class="card-title">Spotify Top Artists</h3>${(sp.topArtists || []).length ? sp.topArtists.map((a, i) => `<div class="insight-row"><span>#${i + 1} <strong>${a.name}</strong> ${a.genres ? `<small style="opacity:.7">(${a.genres})</small>` : ""}</span><span>${a.popularity}%</span></div>`).join("") : `<p class="meta">Sync Spotify to see Top Artists.</p>`}</div>
+        `;
+      } else if (musicTab === "Archive") {
+        bodyHTML = state.music.length
+          ? `<div class="cards-grid">${state.music.map(m => `<article class="card">${m.cover ? `<img class="ratio-1-1" src="${m.cover}" alt="${m.title}" />` : ""}<div class="card-body"><span class="sticker">${m.vibe || "Spotify"}</span><h3 class="card-title">${m.title}</h3><p class="meta">Artist: ${m.artist || "-"}${m.album ? ` • Album: ${m.album}` : ""}</p><p class="meta">${m.playedDate || todayISO()} • ${m.minutes || 0} min • ${m.plays || 1} plays • ${formatStars(m.rating)}</p>${m.notes ? `<p class="meta">${m.notes}</p>` : ""}<div class="card-actions"><button class="btn btn-ghost" type="button" onclick="sendMusicToJournal('${m.id}')">To Journal</button><button class="btn" type="button" onclick="editItem('${m.id}')">Edit</button><button class="btn btn-danger" type="button" onclick="deleteItem('${m.id}')">Delete</button></div></div></article>`).join("")}</div>`
+          : `<p class="meta">No logged tracks yet. Tap "+ Add Entry" or sync Spotify.</p>`;
+      } else {
+        // Dashboard: Top 5 Monthly Songs + Peak Hour + Recent + Top Tracks
+        const top5Rows = top5MonthTracks.length
+          ? top5MonthTracks.map((t, i) => `<div class="insight-row"><span><strong>#${i + 1}</strong> ${t.label}</span><span class="sticker">${t.plays} plays • ${t.mins}m</span></div>`).join("")
+          : `<p class="meta">Log tracks this month (or import Spotify JSON) to rank your Top 5 Monthly Songs.</p>`;
+
+        const recentRows = (sp.recent || []).slice(0, 8).length
+          ? (sp.recent || []).slice(0, 8).map((r, idx) => `<div class="insight-row"><div><strong>${r.title}</strong> — ${r.artist} <small style="opacity:.7">(${r.playedDate})</small></div><button type="button" class="btn btn-ghost" onclick="saveRecentToArchive(${idx})">+ Archive</button></div>`).join("")
+          : `<p class="meta">Connect &amp; Sync Spotify to pull recently played tracks.</p>`;
+
+        bodyHTML = `
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <strong>Spotify Range:</strong>
+            ${[["short_term","4 Weeks"],["medium_term","6 Months"],["long_term","All Time"]].map(([k,lbl]) => `<button type="button" class="btn ${range === k ? "btn-primary" : "btn-ghost"}" onclick="setSpotifyTimeRange('${k}')">${lbl}</button>`).join("")}
+            <span class="sticker" style="margin-left:auto;">Peak Listening Hour: ${peakLabel}</span>
+          </div>
+          <div class="insights-grid">
+            <div class="insight-box"><h3 class="card-title">Top 5 Songs This Month</h3>${top5Rows}</div>
+            <div class="insight-box"><h3 class="card-title">Recently Played (Tap to Archive)</h3>${recentRows}</div>
+          </div>
+        `;
+      }
+
+      contentEl.innerHTML = `
+        <section class="music-panel">
+          <div class="spotify-hero">
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+                <span class="badge-spotify">SPOTIFY PREMIUM</span>
+                <strong>${prof ? `${prof.name} • ${prof.product.toUpperCase()} • ${prof.followers} followers` : (connected ? "Connected" : "PKCE Ready")}</strong>
+              </div>
+              ${np ? `<div class="now-playing-box"><img src="${np.cover}" alt="${np.title}" /><div><strong>${np.title}</strong><div style="font-size:.84rem;opacity:.85;">${np.artist} • ${np.album}</div><div style="display:flex;gap:6px;margin-top:6px;flex-wrap:wrap;"><button class="btn btn-spotify" type="button" onclick="spotifyPlaybackAction('${np.isPlaying ? "pause" : "play"}')">${np.isPlaying ? "⏸ Pause" : "▶ Play"}</button><button class="btn" type="button" onclick="spotifyPlaybackAction('prev')">⏮</button><button class="btn" type="button" onclick="spotifyPlaybackAction('next')">⏭</button></div></div></div>` : `<div style="font-size:.85rem;opacity:.82;">${connected ? "No active playback right now." : "Enter your Client ID & GitHub Pages Redirect URI to connect."}</div>`}
+              ${sp.lastSync ? `<small style="opacity:.7;">Last sync: ${sp.lastSync}</small>` : ""}
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:8px;">
+              <div class="spotify-config">
+                <input id="spClientId" placeholder="Spotify Client ID" value="${state.spotifyConfig.clientId || ""}" />
+                <input id="spRedirectUri" placeholder="Redirect URI (GitHub Pages URL)" value="${state.spotifyConfig.redirectUri || defaultRedirectUri()}" />
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-spotify" type="button" onclick="connectSpotifyPKCE()">${connected ? "Reconnect Spotify" : "Connect Spotify"}</button>
+                ${connected ? `<button class="btn" type="button" onclick="syncSpotifyNow()">↻ Sync Now</button><button class="btn btn-danger" type="button" onclick="disconnectSpotify()">Disconnect</button>` : ""}
+                <label class="btn" style="cursor:pointer;">⬆ Import JSON/CSV <input type="file" accept=".json,.csv,application/json,text/csv" hidden onchange="importSpotifyExportFile(this)" /></label>
+              </div>
+            </div>
+          </div>
+          ${bodyHTML}
+        </section>`;
+    }
+
+    // Journal Double Spread + Scrapbook Themes + PNG Export
+    function getCurrentJournalSpread() { const entries = state.journal || [], totalSpreads = Math.max(1, Math.ceil(entries.length / 2)), idx = Math.max(0, Math.min(journalSpreadIndex, totalSpreads - 1)); journalSpreadIndex = idx; return { idx, totalSpreads, left: entries[idx * 2] || null, right: entries[idx * 2 + 1] || null }; }
+    function loadImage(src) { return new Promise((resolve) => { const img = new Image(); img.onload = () => resolve(img); img.onerror = () => resolve(null); img.src = src; }); }
+    window.exportJournalSpreadPNG = async () => {
+      const { idx, left, right } = getCurrentJournalSpread(), W = 1600, H = 1000, canvas = document.createElement("canvas"); canvas.width = W; canvas.height = H; const ctx = canvas.getContext("2d");
+      ctx.fillStyle = "#2f1d14"; ctx.fillRect(0, 0, W, H);
+      const themeBg = { scrapbook: "#f8f1e3", film: "#efe4d2", vinyl: "#efe3d2", disco: "#141114", sunlit: "#fae19a" };
+      const drawPage = async (page, px, sideLabel) => {
+        const th = page?.theme || "scrapbook"; ctx.fillStyle = themeBg[th] || "#f8f1e3"; ctx.fillRect(px, 40, 740, H - 80);
+        const isDark = th === "disco"; ctx.fillStyle = isDark ? "#fbf6ec" : "#241913"; ctx.font = "700 22px Georgia, serif"; ctx.fillText(`${sideLabel} • ${th.toUpperCase()}`, px + 32, 86);
+        if (page?.createdAt) ctx.fillText(page.createdAt, px + 575, 86);
+        ctx.fillStyle = isDark ? "#ff6b6b" : "#9c3d26"; ctx.font = "700 38px Georgia, serif"; ctx.fillText(page?.title || "Blank Page", px + 32, 144);
+        const stickers = Array.isArray(page?.stickers) ? page.stickers : []; let sx = px + 32;
+        for (const st of stickers.slice(0, 4)) { ctx.fillStyle = "#fffdf8"; ctx.fillRect(sx, 162, 148, 34); ctx.fillStyle = "#241913"; ctx.font = "700 18px sans-serif"; ctx.fillText(st, sx + 10, 185); sx += 160; }
+        const photos = Array.isArray(page?.photos) ? page.photos.slice(0, 4) : []; let curY = 220;
+        if (photos.length) { const imgs = await Promise.all(photos.map(loadImage)); imgs.forEach((img, i) => { if (!img) return; const col = i % 2, row = Math.floor(i / 2), ix = px + 32 + col * 344, iy = curY + row * 218; ctx.fillStyle = "#fffdf8"; ctx.fillRect(ix - 6, iy - 6, 332, 206); ctx.drawImage(img, ix, iy, 320, 194); }); curY += Math.ceil(imgs.length / 2) * 224 + 12; }
+        ctx.fillStyle = isDark ? "#fbf6ec" : "#3a2318"; ctx.font = "400 28px Georgia, serif";
+        const words = String(page?.notes || "").split(/\s+/).filter(Boolean); let line = "";
+        for (const w of words) { const test = line ? `${line} ${w}` : w; if (ctx.measureText(test).width > 670 && line) { ctx.fillText(line, px + 32, curY); line = w; curY += 38; } else line = test; }
+        if (line) ctx.fillText(line, px + 32, curY);
+      };
+      await drawPage(left, 40, "Left Page"); await drawPage(right, 820, "Right Page");
+      for (let y = 55; y < H - 55; y += 26) { ctx.fillStyle = "#160f0c"; ctx.fillRect(W / 2 - 7, y, 14, 14); }
+      const a = document.createElement("a"); a.href = canvas.toDataURL("image/png"); a.download = `doje-journal-${idx + 1}-${todayISO()}.png`; a.click();
+    };
+    window.shiftJournalSpread = (delta) => { const total = Math.max(1, Math.ceil((state.journal || []).length / 2)); journalSpreadIndex = (journalSpreadIndex + delta + total) % total; render(); };
+
+    function renderJournalSection(contentEl, statsEl, counterEl) {
+      const { idx, totalSpreads, left, right } = getCurrentJournalSpread();
+      counterEl.textContent = `Journal • Spread ${idx + 1}/${totalSpreads}`;
+      statsEl.innerHTML = `<div class="stat-card"><div class="stat-label">Total Pages</div><div class="stat-value">${state.journal.length}</div></div><div class="stat-card"><div class="stat-label">Spreads</div><div class="stat-value">${totalSpreads}</div></div>`;
+      const pageHTML = (p, side) => {
+        if (!p) return `<div class="journal-page theme-scrapbook"><div class="journal-page-head"><span>${side}</span><span>Empty</span></div><div class="journal-body" style="opacity:0.55;">Tap "+ Add Entry" to create this page.</div></div>`;
+        const th = p.theme || "scrapbook", photos = Array.isArray(p.photos) ? p.photos.slice(0, 4) : [], stickers = Array.isArray(p.stickers) ? p.stickers : [];
+        const mediaHTML = photos.length ? `<div class="${th === "film" ? "film-strip" : "photo-collage"}">${photos.map(src => `<img src="${src}" alt="Scrapbook photo" />`).join("")}</div>` : "";
+        const vinylHTML = th === "vinyl" ? `<div class="vinyl-badge">ROTATION</div>` : "";
+        return `<div class="journal-page theme-${th}"><div class="journal-page-head"><span>${side} • ${th}</span><span>${p.createdAt || todayISO()}</span></div><h3 class="card-title">${p.title || "Untitled"}</h3>${stickers.length ? `<div class="sticker-strip">${stickers.map(s => `<span class="scrap-sticker">${s}</span>`).join("")}</div>` : ""}${vinylHTML}${mediaHTML}<div class="journal-body">${p.notes || ""}</div><div class="card-actions"><button class="btn" type="button" onclick="editItem('${p.id}')">Edit</button><button class="btn btn-danger" type="button" onclick="deleteItem('${p.id}')">Delete</button></div></div>`;
+      };
+      contentEl.innerHTML = `<section class="journal-board"><div class="journal-toolbar"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;"><button class="btn btn-ghost" type="button" onclick="shiftJournalSpread(-1)">← Prev Spread</button><strong>Spread ${idx + 1} of ${totalSpreads}</strong><button class="btn btn-ghost" type="button" onclick="shiftJournalSpread(1)">Next Spread →</button></div><button class="btn btn-primary" type="button" onclick="exportJournalSpreadPNG()">⬇ Save Spread PNG</button></div><div class="journal-spread">${pageHTML(left, "Left Page")}${pageHTML(right, "Right Page")}</div></section>`;
+    }
+
+    function renderScheduleSection(contentEl, statsEl, counterEl) {
+      const prevDate = new Date(calYear, calMonth - 1, 1), prevY = prevDate.getFullYear(), prevM0 = prevDate.getMonth(), prevPrefix = `${prevY}-${pad2(prevM0 + 1)}-`;
+      let prevPending = 0;
+      Object.entries(state.scheduleTasks).forEach(([k, arr]) => { if (k.startsWith(prevPrefix) && Array.isArray(arr)) prevPending += arr.filter(t => !t.done).length; });
+      const prefix = `${calYear}-${pad2(calMonth + 1)}-`;
+      let monthTasks = 0, monthDone = 0;
+      Object.entries(state.scheduleTasks).forEach(([k, arr]) => { if (k.startsWith(prefix) && Array.isArray(arr)) { monthTasks += arr.length; monthDone += arr.filter(t => t.done).length; } });
+      counterEl.textContent = `${MONTH_NAMES[calMonth]} ${calYear} • ${monthDone}/${monthTasks} done`;
+      statsEl.innerHTML = `<div class="stat-card"><div class="stat-label">Tasks This Month</div><div class="stat-value">${monthTasks}</div></div><div class="stat-card"><div class="stat-label">Completed</div><div class="stat-value">${monthDone}</div></div><div class="stat-card"><div class="stat-label">Remaining</div><div class="stat-value">${Math.max(0, monthTasks - monthDone)}</div></div>`;
+      const carryoverHTML = prevPending > 0 ? `<div class="carryover-banner"><span>⚠️ ${prevPending} unfinished task${prevPending > 1 ? "s" : ""} left from ${MONTH_NAMES[prevM0]} ${prevY}.</span><button type="button" class="btn btn-ghost" onclick="shiftCalMonth(-1)">View ${MONTH_NAMES[prevM0]}</button></div>` : `<div class="carryover-banner clear"><span>✓ No unfinished tasks left from ${MONTH_NAMES[prevM0]} ${prevY}.</span></div>`;
+      const firstDay = new Date(calYear, calMonth, 1).getDay(), totalDays = new Date(calYear, calMonth + 1, 0).getDate(), prevMonthDays = new Date(calYear, calMonth, 0).getDate(), cellsCount = Math.ceil((firstDay + totalDays) / 7) * 7, todayStr = todayISO();
+      const monthSelectOpts = MONTH_NAMES.map((m, idx) => `<option value="${idx}" ${idx === calMonth ? "selected" : ""}>${m}</option>`).join("");
+      const cellsHTML = Array.from({ length: cellsCount }, (_, i) => {
+        let y = calYear, m0 = calMonth, d, outside = false;
+        if (i < firstDay) { d = prevMonthDays - firstDay + i + 1; m0 = calMonth - 1; if (m0 < 0) { m0 = 11; y--; } outside = true; }
+        else if (i >= firstDay + totalDays) { d = i - (firstDay + totalDays) + 1; m0 = calMonth + 1; if (m0 > 11) { m0 = 0; y++; } outside = true; }
+        else { d = i - firstDay + 1; }
+        const key = dateKey(y, m0, d), tasks = Array.isArray(state.scheduleTasks[key]) ? state.scheduleTasks[key] : [], pending = tasks.filter(t => !t.done).length, allDone = tasks.length > 0 && pending === 0, firstTask = tasks[0];
+        const badgeHTML = tasks.length ? `<span class="cal-badge ${allDone ? "done" : ""}">${allDone ? "✓ Done" : `${pending} task${pending > 1 ? "s" : ""}`}</span>` : "";
+        const previewHTML = firstTask ? `<div class="cal-preview ${firstTask.done ? "done" : ""}">${firstTask.text}</div>` : "";
+        return `<div class="cal-day ${outside ? "outside" : ""} ${key === todayStr ? "today" : ""}" onclick="openDayTasks('${key}')"><div class="cal-day-top"><span class="cal-num">${d}</span>${badgeHTML}</div>${previewHTML}</div>`;
+      }).join("");
+      contentEl.innerHTML = `${carryoverHTML}<section class="calendar-shell"><div class="calendar-lace"><div class="cal-topbar"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;"><button type="button" class="btn btn-ghost" onclick="shiftCalMonth(-1)">← Prev</button><select class="btn btn-ghost" onchange="jumpCalMonth(this.value)">${monthSelectOpts}</select><button type="button" class="btn btn-ghost" onclick="shiftCalMonth(1)">Next →</button></div><button type="button" class="btn btn-primary" onclick="jumpCalToday()">Today</button></div><div class="cal-hero"><div class="cal-month-title">${MONTH_NAMES[calMonth]}</div><div class="cal-year-sub">${calYear} CALENDAR</div></div><div class="cal-weekdays">${WEEKDAYS.map(w => `<div>${w}</div>`).join("")}</div><div class="cal-grid">${cellsHTML}</div><div class="cal-footer-note">${MONTH_NAMES[calMonth]}, LET'S MAKE IT A GOOD ONE.</div></div></section>`;
+    }
+
+    window.shiftCalMonth = (delta) => { const d = new Date(calYear, calMonth + delta, 1); calYear = d.getFullYear(); calMonth = d.getMonth(); render(); };
+    window.jumpCalMonth = (mIdx) => { calMonth = Number(mIdx) || 0; render(); };
+    window.jumpCalToday = () => { const t = new Date(); calYear = t.getFullYear(); calMonth = t.getMonth(); render(); };
+
+    const detailModal = document.getElementById("detailModal");
+    window.openDayTasks = (key) => { activeTaskDateKey = key; renderDayTasksModal(); detailModal.classList.add("open"); };
+    function renderDayTasksModal() {
+      const key = activeTaskDateKey; if (!key) return;
+      const tasks = Array.isArray(state.scheduleTasks[key]) ? state.scheduleTasks[key] : [];
+      document.getElementById("detailTitle").textContent = `Schedule • ${key}`;
+      const rows = tasks.length ? tasks.map(t => `<div class="task-row ${t.done ? "done" : ""}"><label style="display:flex;align-items:center;gap:8px;flex:1;cursor:pointer;"><input type="checkbox" ${t.done ? "checked" : ""} onchange="toggleDayTask('${t.id}')" /><span class="task-text">${t.text}</span></label><button type="button" class="btn btn-danger" onclick="deleteDayTask('${t.id}')">✕</button></div>`).join("") : `<p class="meta">No tasks for this day yet.</p>`;
+      document.getElementById("detailBody").innerHTML = `<div class="task-add-row"><input type="text" id="newDayTaskInput" placeholder="Add a task for ${key}..." style="flex:1;border:1px solid var(--line);background:var(--cream);border-radius:12px;padding:10px 12px;" /><button type="button" class="btn btn-primary" onclick="addDayTask()">Add</button></div><div style="display:flex;flex-direction:column;gap:8px;margin-top:4px;">${rows}</div>`;
+      document.getElementById("detailFoot").innerHTML = `<button type="button" class="btn btn-ghost" onclick="closeDetail()">Done</button>`;
+    }
+    window.addDayTask = () => { const inp = document.getElementById("newDayTaskInput"), text = (inp?.value || "").trim(); if (!text || !activeTaskDateKey) return; if (!Array.isArray(state.scheduleTasks[activeTaskDateKey])) state.scheduleTasks[activeTaskDateKey] = []; state.scheduleTasks[activeTaskDateKey].push({ id: makeId(), text, done: false }); saveState(); renderDayTasksModal(); render(); };
+    window.toggleDayTask = (id) => { const arr = state.scheduleTasks[activeTaskDateKey] || []; state.scheduleTasks[activeTaskDateKey] = arr.map(t => t.id === id ? { ...t, done: !t.done } : t); saveState(); renderDayTasksModal(); render(); };
+    window.deleteDayTask = (id) => { const arr = (state.scheduleTasks[activeTaskDateKey] || []).filter(t => t.id !== id); if (arr.length) state.scheduleTasks[activeTaskDateKey] = arr; else delete state.scheduleTasks[activeTaskDateKey]; saveState(); renderDayTasksModal(); render(); };
+
+    function renderMonthsStrip() { const mShort = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]; const counts = Array(12).fill(0); state.books.forEach(b => { const d = b.endDate || b.createdAt || ""; if (d.startsWith("2027-")) { const m = parseInt(d.slice(5,7),10)-1; if (m>=0 && m<12) counts[m]++; } }); return mShort.map((name, i) => `<div class="month-pill"><small>${name} 27</small><strong>${counts[i]}</strong></div>`).join(""); }
+
+    function renderBooksSection(contentEl, statsEl, counterEl) {
+      const currentMonth = todayISO().slice(0, 7), booksThisMonth = state.books.filter(b => (b.endDate || b.createdAt || "").startsWith(currentMonth)).length, toBuyCount = state.bookBuyList.filter(x => !x.bought).length;
+      counterEl.textContent = `Books • ${state.books.length} on shelf • ${toBuyCount} to buy`;
+      statsEl.innerHTML = `<div class="stat-card"><div class="stat-label">Books on Shelf</div><div class="stat-value">${state.books.length}</div></div><div class="stat-card"><div class="stat-label">Books This Month</div><div class="stat-value">${booksThisMonth}</div></div><div class="stat-card"><div class="stat-label">To Buy</div><div class="stat-value">${toBuyCount}</div></div>`;
+      if (booksTab === "BuyList") {
+        contentEl.className = "cards-grid";
+        const rows = state.bookBuyList.length ? state.bookBuyList.map(item => `<div class="buylist-item ${item.bought ? "bought" : ""}"><div><p class="buy-title">${item.title}</p>${item.note ? `<p class="meta">${item.note}</p>` : ""}</div><div style="display:flex;gap:6px;flex-wrap:wrap;"><button type="button" class="btn btn-ghost" onclick="toggleBuyItem('${item.id}')">${item.bought ? "Unstrike" : "✓ Bought"}</button><button type="button" class="btn" onclick="moveBuyToShelf('${item.id}')">Move to Shelf</button><button type="button" class="btn btn-danger" onclick="deleteBuyItem('${item.id}')">Delete</button></div></div>`).join("") : `<p class="meta">No books in your buy list yet.</p>`;
+        contentEl.innerHTML = `<section class="buylist-panel"><h3 class="card-title">Books to Buy</h3><div class="buylist-form"><input type="text" id="buyTitleInput" placeholder="Book title to buy..." /><input type="text" id="buyNoteInput" placeholder="Author / note (optional)" /><button type="button" class="btn btn-primary" onclick="addBuyItem()">+ Add</button></div><div style="display:flex;flex-direction:column;gap:8px;">${rows}</div></section>`;
+        return;
+      }
+      if (booksTab === "Cards") {
+        contentEl.className = "cards-grid";
+        if (!state.books.length) { contentEl.innerHTML = `<div class="card"><div class="card-body"><p class="meta">No books yet. Tap "+ Add Entry".</p></div></div>`; return; }
+        contentEl.innerHTML = state.books.map(b => `<article class="card poster-only" onclick="openBookDetail('${b.id}')"><div class="poster-frame">${b.cover ? `<img src="${b.cover}" alt="${b.title}" />` : `<div class="poster-placeholder">${b.title}</div>`}</div><div class="poster-caption"><strong>${b.title}</strong><span class="sticker">${formatStars(b.rating)}</span></div></article>`).join("");
+        return;
+      }
+      contentEl.className = "cards-grid";
+      const shelfSlots = [];
+      if (!state.books.length) shelfSlots.push({ type: "decor", icon: "🪴" }, { type: "blank", title: "Book 1" }, { type: "blank", title: "Book 2" }, { type: "blank", title: "Book 3" });
+      else { state.books.forEach((b, idx) => { if (idx === 0) shelfSlots.push({ type: "decor", icon: "🪴" }); shelfSlots.push({ type: "book", book: b }); if (idx === 9) shelfSlots.push({ type: "decor", icon: "🕯️" }); }); while (shelfSlots.length % 4 !== 0) shelfSlots.push({ type: "empty" }); }
+      const rows = [];
+      for (let i = 0; i < shelfSlots.length; i += 4) {
+        const cells = shelfSlots.slice(i, i + 4).map(slot => { if (slot.type === "decor") return `<div class="shelf-decor">${slot.icon}</div>`; if (slot.type === "blank") return `<div class="shelf-book" onclick="document.getElementById('addBtn').click()"><div class="shelf-book-blank">+ ${slot.title}</div></div>`; if (slot.type === "empty") return `<div></div>`; const b = slot.book; return `<div class="shelf-book" onclick="openBookDetail('${b.id}')" title="${b.title}">${b.cover ? `<img src="${b.cover}" alt="${b.title}" />` : `<div class="shelf-book-blank">${b.title}</div>`}</div>`; }).join("");
+        rows.push(`<div class="shelf-row">${cells}</div>`);
+      }
+      contentEl.innerHTML = `<section class="bookshelf-board"><div class="bookshelf-header"><div class="year-italic">2027</div><h2>BOOKSHELF</h2></div>${rows.join("")}</section>`;
+    }
+
+    window.setBooksTab = (t) => { booksTab = t; render(); };
+    window.addBuyItem = () => { const title = (document.getElementById("buyTitleInput")?.value || "").trim(), note = (document.getElementById("buyNoteInput")?.value || "").trim(); if (!title) return; state.bookBuyList.unshift({ id: makeId(), title, note, bought: false }); saveState(); render(); };
+    window.toggleBuyItem = (id) => { state.bookBuyList = state.bookBuyList.map(x => x.id === id ? { ...x, bought: !x.bought } : x); saveState(); render(); };
+    window.deleteBuyItem = (id) => { state.bookBuyList = state.bookBuyList.filter(x => x.id !== id); saveState(); render(); };
+    window.moveBuyToShelf = (id) => { const f = state.bookBuyList.find(x => x.id === id); if (!f) return; state.books.unshift({ id: makeId(), title: f.title, author: f.note || "", format: "Paperback", rating: 0, createdAt: todayISO() }); state.bookBuyList = state.bookBuyList.filter(x => x.id !== id); booksTab = "Shelf"; saveState(); render(); };
+    window.openBookDetail = (id) => { const b = state.books.find(x => x.id === id); if (!b) return; document.getElementById("detailTitle").textContent = b.title; document.getElementById("detailBody").innerHTML = `${b.cover ? `<img src="${b.cover}" style="width:100%;max-height:360px;object-fit:contain;border-radius:16px;background:#f4e6cc;" alt="${b.title}" />` : ""}${b.author ? `<p class="meta"><strong>Author:</strong> ${b.author}</p>` : ""}${b.format ? `<p class="meta"><strong>Format:</strong> ${b.format}</p>` : ""}<p class="meta"><strong>Rating:</strong> ${formatStars(b.rating)}</p>${b.notes ? `<p class="meta"><strong>Notes:</strong> ${b.notes}</p>` : ""}`; document.getElementById("detailFoot").innerHTML = `<button class="btn btn-danger" type="button" onclick="deleteItem('${b.id}');closeDetail();">Delete</button><button class="btn btn-primary" type="button" onclick="closeDetail();editItem('${b.id}');">Edit</button>`; detailModal.classList.add("open"); };
+
+    function renderMoodGrid(contentEl, statsEl, counterEl) {
+      const coloredCount = Object.keys(state.moodEntries).filter(k => k.startsWith(`${moodYear}-`) && state.moodEntries[k]?.moodId).length;
+      counterEl.textContent = `Mood Grid ${moodYear} • ${coloredCount} days`;
+      statsEl.innerHTML = `<div class="stat-card"><div class="stat-label">Logged Days (${moodYear})</div><div class="stat-value">${coloredCount}</div></div><div class="stat-card"><div class="stat-label">Mood Colors</div><div class="stat-value">${state.moodPalette.length}</div></div>`;
+      const legendHTML = state.moodPalette.map(m => `<button type="button" class="mood-pill ${selectedMoodId === m.id ? "active" : ""}" onclick="selectMoodColor('${m.id}')"><span class="mood-swatch" style="background:${m.color};"></span><span>${m.name}</span></button>`).join("");
+      const monthHeaders = Array.from({ length: 12 }, (_, i) => `<th>${i + 1}</th>`).join("");
+      const rowsHTML = Array.from({ length: 31 }, (_, dIdx) => { const day = dIdx + 1; const cells = Array.from({ length: 12 }, (_, mIdx) => { const month = mIdx + 1; if (day > daysInMonth(moodYear, month)) return `<td class="cell invalid" title="N/A"></td>`; const key = `${moodYear}-${pad2(month)}-${pad2(day)}`; const entry = state.moodEntries[key], mood = entry?.moodId ? getMoodById(entry.moodId) : null; return `<td class="cell ${entry?.note ? "has-note" : ""}" style="${mood ? `background:${mood.color};` : ""}" title="${key}${mood ? ` — ${mood.name}` : ""}" onclick="handleMoodCellClick('${key}')"></td>`; }).join(""); return `<tr><td class="day-col">${day}</td>${cells}</tr>`; }).join("");
+      contentEl.innerHTML = `<section class="mood-panel" style="grid-column:1 / -1;"><div class="mood-toolbar"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;"><button type="button" class="btn btn-ghost" onclick="changeMoodYear(-1)">←</button><strong style="font-family:var(--font-serif);font-size:1.35rem;">Year ${moodYear}</strong><button type="button" class="btn btn-ghost" onclick="changeMoodYear(1)">→</button><button type="button" class="btn ${moodPaintMode ? "btn-primary" : "btn-ghost"}" onclick="toggleMoodMode()">${moodPaintMode ? "🎨 Tap = Paint Color" : "📝 Tap = Open Note"}</button></div><div class="mood-add-bar"><input type="text" id="newMoodName" placeholder="New feeling (e.g. Excited)" /><input type="color" id="newMoodColor" value="#6b9ac4" /><button type="button" class="btn btn-ghost" onclick="addMoodColor()">+ Add Mood</button></div></div><div class="mood-legend">${legendHTML}</div><div class="mood-table-wrap"><table class="mood-grid"><thead><tr><th></th>${monthHeaders}</tr></thead><tbody>${rowsHTML}</tbody></table></div></section>`;
+    }
+    window.changeMoodYear = (delta) => { moodYear += delta; render(); }; window.selectMoodColor = (id) => { selectedMoodId = id; render(); }; window.toggleMoodMode = () => { moodPaintMode = !moodPaintMode; render(); };
+    window.addMoodColor = () => { const name = (document.getElementById("newMoodName")?.value || "").trim(), color = document.getElementById("newMoodColor")?.value || "#6b9ac4"; if (!name) return; const id = "m_" + Date.now().toString(36); state.moodPalette.push({ id, name, color }); selectedMoodId = id; saveState(); render(); };
+    window.handleMoodCellClick = (key) => { if (moodPaintMode) { const cur = state.moodEntries[key] || {}; if (cur.moodId === selectedMoodId && !cur.note) delete state.moodEntries[key]; else state.moodEntries[key] = { ...cur, moodId: selectedMoodId }; saveState(); render(); return; } editingMoodCellKey = key; const entry = state.moodEntries[key] || {}; document.getElementById("detailTitle").textContent = `Mood • ${key}`; document.getElementById("detailBody").innerHTML = `<div class="field"><label>Feeling</label><select id="moodCellSelect"><option value="">— No Color —</option>${state.moodPalette.map(m => `<option value="${m.id}" ${entry.moodId === m.id ? "selected" : ""}>${m.name}</option>`).join("")}</select></div><div class="field"><label>Daily Note</label><textarea id="moodCellNote">${entry.note || ""}</textarea></div>`; document.getElementById("detailFoot").innerHTML = `<button class="btn btn-danger" type="button" onclick="clearMoodCell()">Clear Day</button><button class="btn btn-primary" type="button" onclick="saveMoodCell()">Save</button>`; detailModal.classList.add("open"); };
+    window.saveMoodCell = () => { if (!editingMoodCellKey) return; const moodId = document.getElementById("moodCellSelect")?.value || "", note = (document.getElementById("moodCellNote")?.value || "").trim(); if (!moodId && !note) delete state.moodEntries[editingMoodCellKey]; else state.moodEntries[editingMoodCellKey] = { moodId, note }; saveState(); closeDetail(); render(); };
+    window.clearMoodCell = () => { if (!editingMoodCellKey) return; delete state.moodEntries[editingMoodCellKey]; saveState(); closeDetail(); render(); };
+
+    function render() {
+      renderNav();
+      const secObj = SECTIONS.find(s => s.id === activeSection);
+      document.getElementById("sectionEmoji").textContent = secObj.emoji;
+      renderTiles(secObj.label);
+      document.getElementById("addBtn").style.display = (activeSection === "overview" || activeSection === "mood_grid" || activeSection === "schedule") ? "none" : "inline-flex";
+
+      const filterBar = document.getElementById("filterBar"), statsEl = document.getElementById("statsContainer"), monthsEl = document.getElementById("monthsContainer"), bucketBanner = document.getElementById("bucketBanner"), contentEl = document.getElementById("contentContainer"), counterEl = document.getElementById("sectionCounter");
+
+      const isBucketSection = activeSection === "photos" || activeSection === "feelings";
+      if (activeSection === "books") { filterBar.style.display = "flex"; filterBar.innerHTML = [["Shelf", "📚 Bookshelf"], ["BuyList", "🛒 Buy List"], ["Cards", "🗂️ Cards"]].map(([k, lbl]) => `<button class="chip ${booksTab === k ? "active" : ""}" type="button" onclick="setBooksTab('${k}')">${lbl}</button>`).join(""); }
+      else if (activeSection === "music") { filterBar.style.display = "flex"; filterBar.innerHTML = [["Dashboard", "📊 Dashboard"], ["Albums", "💿 Albums"], ["Artists", "★ Artists"], ["Archive", "🎵 Archive"]].map(([k, lbl]) => `<button class="chip ${musicTab === k ? "active" : ""}" type="button" onclick="setMusicTab('${k}')">${lbl}</button>`).join(""); }
+      else if (isBucketSection) { filterBar.style.display = "flex"; filterBar.innerHTML = ["All","Weeks","Months"].map(v => `<button class="chip ${bucketTab === v ? "active" : ""}" type="button" onclick="setBucketTab('${v}')">${v}</button>`).join(""); }
+      else { filterBar.style.display = "none"; }
+
+      monthsEl.style.display = activeSection === "books" ? "grid" : "none";
+      if (activeSection === "books") monthsEl.innerHTML = renderMonthsStrip();
+
+      bucketBanner.style.display = "none";
+      contentEl.className = "cards-grid" + (["birthdays","series","movies","photos","feelings"].includes(activeSection) ? " two-col" : "");
+
+      if (activeSection === "journal") { renderJournalSection(contentEl, statsEl, counterEl); return; }
+      if (activeSection === "schedule") { renderScheduleSection(contentEl, statsEl, counterEl); return; }
+      if (activeSection === "mood_grid") { renderMoodGrid(contentEl, statsEl, counterEl); return; }
+      if (activeSection === "books") { renderBooksSection(contentEl, statsEl, counterEl); return; }
+      if (activeSection === "music") { renderMusicSection(contentEl, statsEl, counterEl); return; }
+
+      const walkCount = state.sports.filter(s => s.sportType === "Walking").length, cycleCount = state.sports.filter(s => s.sportType === "Cycling").length, otherSportCount = state.sports.filter(s => s.sportType === "Other Sports").length;
+
+      if (activeSection === "overview") {
+        counterEl.textContent = "DOJE 2027 • Live";
+        const moodLogged = Object.keys(state.moodEntries).filter(k => k.startsWith("2027-") && state.moodEntries[k]?.moodId).length;
+        const taskDays = Object.keys(state.scheduleTasks).filter(k => (state.scheduleTasks[k] || []).length > 0).length;
+        statsEl.innerHTML = [["Schedule Days", taskDays], ["Mood Days (2027)", moodLogged], ["Music Tracks", state.music.length], ["Series", state.series.length], ["Movies", state.movies.length], ["Books (2027)", state.books.length], ["Walking", walkCount]].map(([l, v]) => `<div class="stat-card"><div class="stat-label">${l}</div><div class="stat-value">${v}</div></div>`).join("");
+        contentEl.innerHTML = SECTIONS.filter(s => s.id !== "overview").map(s => { const count = s.id === "mood_grid" ? Object.keys(state.moodEntries).length : s.id === "schedule" ? Object.keys(state.scheduleTasks).length : (state[s.id]?.length || 0); return `<div class="card"><div class="card-body"><span class="sticker">${s.emoji} ${count} ${s.id === "mood_grid" || s.id === "schedule" ? "days" : "entries"}</span><h3 class="card-title">${s.label}</h3><p class="meta">Auto-dated entries saved locally on your device.</p><div class="card-actions"><button class="btn" type="button" onclick="openSection('${s.id}')">Open</button></div></div></div>`; }).join("");
+        return;
+      }
+
+      const items = state[activeSection] || [];
+      counterEl.textContent = `${secObj.label} • ${items.length} entries`;
+      statsEl.innerHTML = activeSection === "sports" ? `<div class="stat-card"><div class="stat-label">Walking</div><div class="stat-value">${walkCount}</div></div><div class="stat-card"><div class="stat-label">Cycling</div><div class="stat-value">${cycleCount}</div></div><div class="stat-card"><div class="stat-label">Other Sports</div><div class="stat-value">${otherSportCount}</div></div>` : "";
+
+      if (activeSection === "series" || activeSection === "movies") {
+        if (!items.length) { contentEl.innerHTML = `<div class="card"><div class="card-body"><p class="meta">No entries yet. Tap "+ Add Entry" to start.</p></div></div>`; return; }
+        contentEl.innerHTML = items.map(item => `<article class="card poster-only" onclick="openDetail('${item.id}')"><div class="poster-frame">${item.poster ? `<img src="${item.poster}" alt="${item.title}" />` : `<div class="poster-placeholder">${item.title}</div>`}</div><div class="poster-caption"><strong>${item.title}</strong><span class="sticker">${formatStars(item.rating)}</span></div></article>`).join("");
+        return;
+      }
+
+      if (isBucketSection) {
+        if (!items.length) { contentEl.innerHTML = `<div class="card"><div class="card-body"><p class="meta">No entries yet. Tap "+ Add Entry" to start.</p></div></div>`; return; }
+        const groups = {};
+        items.forEach(item => { const d = item.photoDate || item.entryDate || item.createdAt || todayISO(), wk = isoWeekNumber(d), key = bucketTab === "Weeks" ? wk.key : d.slice(0, 7); if (!groups[key]) groups[key] = { key, label: bucketTab === "Weeks" ? `${wk.label} (${wk.year})` : key, items: [] }; groups[key].items.push(item); });
+        if (bucketTab !== "All") {
+          if (openBucketKey && groups[openBucketKey]) { bucketBanner.style.display = "flex"; bucketBanner.className = "open-bucket-banner"; bucketBanner.innerHTML = `<strong>${groups[openBucketKey].label} • ${groups[openBucketKey].items.length} items</strong><button class="btn btn-ghost" type="button" onclick="closeBucket()">← Back to ${bucketTab}</button>`; contentEl.innerHTML = groups[openBucketKey].items.map(it => activeSection === "photos" ? photoCardHTML(it) : feelingCardHTML(it)).join(""); return; }
+          contentEl.innerHTML = Object.keys(groups).sort().reverse().map(k => { const g = groups[k], thumbs = activeSection === "photos" ? g.items.filter(x => x.photo).slice(0,3).map(x => `<img src="${x.photo}" alt="" />`).join("") : ""; return `<div class="folder-card" onclick="openBucket('${k}')"><div class="folder-top"><span class="folder-num">${g.label}</span><span class="sticker">${g.items.length} ${activeSection === "photos" ? "photos" : "entries"}</span></div><p class="meta">Tap to open</p>${thumbs ? `<div class="folder-thumbs">${thumbs}</div>` : ""}</div>`; }).join("");
+          return;
+        }
+        contentEl.innerHTML = items.map(it => activeSection === "photos" ? photoCardHTML(it) : feelingCardHTML(it)).join("");
+        return;
+      }
+
+      if (!items.length) { contentEl.innerHTML = `<div class="card"><div class="card-body"><p class="meta">No entries yet. Tap "+ Add Entry" to start.</p></div></div>`; return; }
+
+      contentEl.innerHTML = items.map(item => {
+        if (activeSection === "birthdays") { const info = birthdayInfo(item.birthday); return `<article class="card">${item.photo ? `<img class="ratio-1-1" src="${item.photo}" alt="${item.title}" />` : `<div class="ratio-1-1" style="display:grid;place-items:center;font-size:2.4rem;">🎂</div>`}<div class="card-body"><h3 class="card-title">${item.title}</h3><p class="meta">Birthday: ${item.birthday || "-"}</p><p class="meta">Countdown: ${info.daysLeft} • Age: ${info.age}</p><div class="card-actions"><button class="btn" type="button" onclick="editItem('${item.id}')">Edit</button><button class="btn btn-danger" type="button" onclick="deleteItem('${item.id}')">Delete</button></div></div></article>`; }
+        const multiHtml = Array.isArray(item.photos) && item.photos.length ? `<div class="multi-photos">${item.photos.slice(0,5).map(src => `<img src="${src}" alt="Moment" />`).join("")}</div>` : "";
+        const imgSrc = item.cover || item.photo || "", extras = Array.isArray(item.customFields) && item.customFields.length ? item.customFields.map(cf => `${cf.key}: ${cf.value}`).join(" • ") : "";
+        return `<article class="card">${multiHtml}${!multiHtml && imgSrc ? `<img class="ratio-1-1" src="${imgSrc}" alt="${item.title || "Entry"}" />` : ""}<div class="card-body">${item.format || item.sportType ? `<span class="sticker">${item.format || item.sportType}</span>` : ""}<h3 class="card-title">${item.title || item.sportType || "Entry"}</h3><p class="meta">Added: ${item.createdAt || todayISO()}${item.rating !== undefined && item.rating !== "" ? ` • ${formatStars(item.rating)}` : ""}</p>${item.author ? `<p class="meta">Author: ${item.author}</p>` : ""}${item.role ? `<p class="meta">Role: ${item.role}</p>` : ""}${item.duration ? `<p class="meta">Duration: ${item.duration} min${item.withWhom ? ` • With: ${item.withWhom}` : ""}</p>` : ""}${item.quotes ? `<p class="meta">Quotes: ${item.quotes}</p>` : ""}${item.notes ? `<p class="meta">${item.notes}</p>` : ""}${item.voiceNote ? `<div class="voice-box"><audio controls preload="metadata" src="${item.voiceNote}"></audio><button type="button" class="btn btn-ghost" data-audio="${encodeURIComponent(item.voiceNote)}" onclick="toggleCardAudio(this)">▶ Play / Pause Voice Note</button></div>` : ""}${item.likes ? `<p class="meta">Likes: ${item.likes}</p>` : ""}${item.dislikes ? `<p class="meta">Dislikes: ${item.dislikes}</p>` : ""}${item.extra ? `<p class="meta">Extra: ${item.extra}</p>` : ""}${extras ? `<p class="meta">${extras}</p>` : ""}<div class="card-actions"><button class="btn" type="button" onclick="editItem('${item.id}')">Edit</button><button class="btn btn-danger" type="button" onclick="deleteItem('${item.id}')">Delete</button></div></div></article>`;
+      }).join("");
+    }
+
+    let activeCardAudio = null;
+    window.toggleCardAudio = (btn) => { const src = decodeURIComponent(btn.dataset.audio || ""); if (!src) return; if (activeCardAudio && activeCardAudio.src === src && !activeCardAudio.paused) { activeCardAudio.pause(); btn.textContent = "▶ Play / Pause Voice Note"; return; } if (activeCardAudio) activeCardAudio.pause(); activeCardAudio = new Audio(src); activeCardAudio.play().then(() => { btn.textContent = "⏸ Pause Voice Note"; }).catch(() => { btn.textContent = "⚠ Audio unsupported"; }); activeCardAudio.onended = () => { btn.textContent = "▶ Play / Pause Voice Note"; }; };
+    function photoCardHTML(p) { const d = p.photoDate || p.createdAt || todayISO(), wk = isoWeekNumber(d); return `<article class="card">${p.photo ? `<img class="free-photo" src="${p.photo}" alt="${p.title || "Photo"}" />` : ""}<div class="card-body"><span class="sticker">${wk.label}</span>${p.title ? `<h3 class="card-title">${p.title}</h3>` : ""}<p class="meta">Date: ${d}</p>${p.location ? `<p class="meta">Place: ${p.location}</p>` : ""}${p.withWhom ? `<p class="meta">With: ${p.withWhom}</p>` : ""}<div class="card-actions"><button class="btn" type="button" onclick="editItem('${p.id}')">Edit</button><button class="btn btn-danger" type="button" onclick="deleteItem('${p.id}')">Delete</button></div></div></article>`; }
+    function feelingCardHTML(f) { const d = f.entryDate || f.createdAt || todayISO(), wk = isoWeekNumber(d); return `<article class="card"><div class="card-body"><span class="sticker">${wk.label}</span><h3 class="card-title">${f.mood}</h3><p class="meta">Date: ${d}</p>${f.notes ? `<p class="meta">${f.notes}</p>` : ""}<div class="card-actions"><button class="btn" type="button" onclick="editItem('${f.id}')">Edit</button><button class="btn btn-danger" type="button" onclick="deleteItem('${f.id}')">Delete</button></div></div></article>`; }
+
+    window.openSection = (sec) => { activeSection = sec; bucketTab = "All"; openBucketKey = null; if (sec === "schedule") { const t = new Date(); calYear = t.getFullYear(); calMonth = t.getMonth(); } render(); };
+    window.setBucketTab = (v) => { bucketTab = v; openBucketKey = null; render(); };
+    window.openBucket = (k) => { openBucketKey = k; render(); };
+    window.closeBucket = () => { openBucketKey = null; render(); };
+
+    window.openDetail = (id) => { const item = (state[activeSection] || []).find(x => x.id === id); if (!item) return; document.getElementById("detailTitle").textContent = item.title; document.getElementById("detailBody").innerHTML = `${item.poster ? `<img src="${item.poster}" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:16px;" alt="${item.title}" />` : ""}<p class="meta"><strong>Rating:</strong> ${formatStars(item.rating)}</p>${item.whereWatched ? `<p class="meta"><strong>How I Watched It:</strong> ${item.whereWatched}</p>` : ""}${item.watchedDate ? `<p class="meta"><strong>When I Watched It:</strong> ${item.watchedDate}</p>` : ""}${item.notes ? `<p class="meta"><strong>Notes:</strong> ${item.notes}</p>` : ""}`; document.getElementById("detailFoot").innerHTML = `<button class="btn btn-danger" type="button" onclick="deleteItem('${item.id}');closeDetail();">Delete</button><button class="btn btn-primary" type="button" onclick="closeDetail();editItem('${item.id}');">Edit</button>`; detailModal.classList.add("open"); };
+    window.closeDetail = () => { editingMoodCellKey = null; activeTaskDateKey = null; detailModal.classList.remove("open"); };
+    document.getElementById("closeDetailBtn").onclick = closeDetail;
+
+    function updateCropTransform() { const zoom = parseFloat(document.getElementById("cropZoom").value || "1"); document.getElementById("cropImg").style.transform = `translate(${cropPan.x}px, ${cropPan.y}px) scale(${zoom})`; }
+    function openCropper(dataUrl, fieldName, defaultRatio = "free", lockRatio = false) { activeCropField = fieldName; cropPan = { x: 0, y: 0 }; document.getElementById("cropZoom").value = "1"; const r = document.getElementById("cropRatio"); r.value = defaultRatio; r.disabled = !!lockRatio; document.getElementById("cropImg").src = dataUrl; updateCropTransform(); document.getElementById("cropBox").classList.add("open"); }
+    const cropStage = document.getElementById("cropStage");
+    cropStage.addEventListener("pointerdown", (e) => { cropDragging = true; dragStart = { x: e.clientX - cropPan.x, y: e.clientY - cropPan.y }; cropStage.setPointerCapture(e.pointerId); });
+    cropStage.addEventListener("pointermove", (e) => { if (!cropDragging) return; cropPan = { x: e.clientX - dragStart.x, y: e.clientY - dragStart.y }; updateCropTransform(); });
+    cropStage.addEventListener("pointerup", () => { cropDragging = false; });
+    document.getElementById("cropZoom").oninput = updateCropTransform;
+    document.getElementById("resetCropBtn").onclick = () => { cropPan = { x: 0, y: 0 }; document.getElementById("cropZoom").value = "1"; updateCropTransform(); };
+    document.getElementById("cancelCropBtn").onclick = () => { document.getElementById("cropBox").classList.remove("open"); activeCropField = null; };
+    document.getElementById("applyCropBtn").onclick = () => {
+      if (!activeCropField) return;
+      const img = document.getElementById("cropImg"), ratioVal = document.getElementById("cropRatio").value, maxSize = parseInt(document.getElementById("cropSize").value || "900", 10), zoom = parseFloat(document.getElementById("cropZoom").value || "1");
+      const nw = img.naturalWidth || 600, nh = img.naturalHeight || 600;
+      let outW, outH;
+      if (ratioVal === "free") { const sc = Math.min(1, maxSize / Math.max(nw, nh)); outW = Math.max(1, Math.round(nw * sc)); outH = Math.max(1, Math.round(nh * sc)); }
+      else { const r = parseFloat(ratioVal); outW = r >= 1 ? maxSize : Math.round(maxSize * r); outH = r >= 1 ? Math.round(maxSize / r) : maxSize; }
+      const canvas = document.createElement("canvas"); canvas.width = outW; canvas.height = outH;
+      const ctx = canvas.getContext("2d"); ctx.fillStyle = "#160f0c"; ctx.fillRect(0, 0, outW, outH);
+      const fitScale = Math.min(outW / nw, outH / nh) * zoom, drawW = nw * fitScale, drawH = nh * fitScale;
+      ctx.drawImage(img, (outW - drawW) / 2 + cropPan.x * (outW / Math.max(1, cropStage.clientWidth)), (outH - drawH) / 2 + cropPan.y * (outH / Math.max(1, cropStage.clientHeight)), drawW, drawH);
+      const compressed = canvas.toDataURL("image/jpeg", 0.84), hidden = document.querySelector(`input[name="${activeCropField}_data"]`), preview = document.querySelector(`img[data-preview="${activeCropField}"]`);
+      if (hidden) hidden.value = compressed; if (preview) { preview.src = compressed; preview.style.display = "block"; }
+      document.getElementById("cropBox").classList.remove("open"); activeCropField = null;
+    };
+    function compressImageFile(file, maxDim = 800) { return new Promise((resolve) => { const r = new FileReader(); r.onload = () => { const img = new Image(); img.onload = () => { const sc = Math.min(1, maxDim / Math.max(img.naturalWidth || 1, img.naturalHeight || 1)); const c = document.createElement("canvas"); c.width = Math.max(1, Math.round(img.naturalWidth * sc)); c.height = Math.max(1, Math.round(img.naturalHeight * sc)); c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); resolve(c.toDataURL("image/jpeg", 0.82)); }; img.src = r.result; }; r.readAsDataURL(file); }); }
+    function renderCustomFieldsEditor() { const box = document.getElementById("customFieldsList"); if (!box) return; box.innerHTML = draftCustomFields.map((cf, idx) => `<div class="custom-row"><input type="text" placeholder="Field label" value="${cf.key || ""}" oninput="updateCustomField(${idx}, 'key', this.value)" /><input type="text" placeholder="Value" value="${cf.value || ""}" oninput="updateCustomField(${idx}, 'value', this.value)" /><button type="button" class="btn btn-danger" onclick="removeCustomField(${idx})">✕</button></div>`).join(""); }
+    window.updateCustomField = (i, k, v) => { draftCustomFields[i][k] = v; }; window.removeCustomField = (i) => { draftCustomFields.splice(i, 1); renderCustomFieldsEditor(); }; window.addCustomField = () => { draftCustomFields.push({ key: "", value: "" }); renderCustomFieldsEditor(); };
+    function renderRating5() { const box = document.getElementById("rating5Box"); if (!box) return; const base = Math.floor(draftRating), frac = Math.round((draftRating - base) * 4) / 4; box.innerHTML = `<div class="stars-row">${[1,2,3,4,5].map(n => `<button type="button" class="star-btn ${draftRating >= n - 0.75 ? "active" : ""}" onclick="setRatingBase(${n})">${draftRating >= n ? "★" : "☆"} ${n}</button>`).join("")}</div><div class="fraction-row">${[[0,"Whole"],[0.25,"+¼"],[0.5,"+½"],[0.75,"+¾"]].map(([v,lbl]) => `<button type="button" class="frac-btn ${Math.abs(frac - v) < 0.01 ? "active" : ""}" onclick="setRatingFrac(${v})">${lbl}</button>`).join("")}<button type="button" class="frac-btn" onclick="setRatingValue(0)">Clear</button></div>`; }
+    window.setRatingBase = (n) => { draftRating = Math.min(5, n); renderRating5(); }; window.setRatingFrac = (v) => { draftRating = Math.min(5, Math.min(4, Math.floor(draftRating)) + v); renderRating5(); }; window.setRatingValue = (v) => { draftRating = v; renderRating5(); };
+    function renderChoiceCards(fieldName, choices) { const box = document.getElementById(`choiceBox_${fieldName}`); if (!box) return; const cur = draftChoices[fieldName] || choices[0].value; box.innerHTML = choices.map(c => `<button type="button" class="choice-card ${cur === c.value ? "active" : ""}" data-field="${fieldName}" data-val="${encodeURIComponent(c.value)}" onclick="selectChoiceCard(this)"><span class="icon">${c.icon}</span><small>${c.label}</small></button>`).join(""); }
+    window.selectChoiceCard = (btn) => { const f = btn.dataset.field, v = decodeURIComponent(btn.dataset.val); draftChoices[f] = v; const sc = (SCHEMAS[activeSection] || []).find(x => x.name === f); if (sc) renderChoiceCards(f, sc.choices); };
+    window.toggleDraftSticker = (s) => { draftStickers = draftStickers.includes(s) ? draftStickers.filter(x => x !== s) : [...draftStickers, s]; renderStickerPicker(); };
+    function renderStickerPicker() { const box = document.getElementById("stickerPickerBox"); if (!box) return; box.innerHTML = STICKER_OPTIONS.map(s => `<button type="button" class="sticker-opt ${draftStickers.includes(s) ? "active" : ""}" onclick="toggleDraftSticker('${s}')">${s}</button>`).join(""); }
+    function pickMimeType() { if (typeof MediaRecorder === "undefined") return ""; return ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg"].find(t => MediaRecorder.isTypeSupported(t)) || ""; }
+    function renderVoiceUI() { const p = document.getElementById("voicePlayer"); if (!p) return; if (draftVoiceData) { p.src = draftVoiceData; p.load(); p.style.display = "block"; } else { p.removeAttribute("src"); p.style.display = "none"; } }
+    window.toggleVoiceRecord = async () => { const st = document.getElementById("voiceStatus"); if (mediaRecorder && mediaRecorder.state === "recording") { mediaRecorder.stop(); return; } try { const stream = await navigator.mediaDevices.getUserMedia({ audio: true }); audioChunks = []; const mt = pickMimeType(); mediaRecorder = mt ? new MediaRecorder(stream, { mimeType: mt }) : new MediaRecorder(stream); mediaRecorder.ondataavailable = (e) => { if (e.data && e.data.size) audioChunks.push(e.data); }; mediaRecorder.onstop = () => { stream.getTracks().forEach(t => t.stop()); const blob = new Blob(audioChunks, { type: mediaRecorder.mimeType || "audio/webm" }); const r = new FileReader(); r.onload = () => { draftVoiceData = r.result; renderVoiceUI(); if (st) st.textContent = "Recorded & ready"; }; r.readAsDataURL(blob); }; mediaRecorder.start(); if (st) st.textContent = "Recording... tap Stop"; } catch (_) { if (st) st.textContent = "Mic unavailable — upload audio file"; } };
+    window.clearVoiceNote = () => { draftVoiceData = ""; renderVoiceUI(); };
+
+    const modal = document.getElementById("entryModal");
+    function openModal(item = null) {
+      editingId = item ? item.id : null;
+      draftCustomFields = Array.isArray(item?.customFields) ? item.customFields.map(x => ({ ...x })) : [];
+      draftMultiPhotos = Array.isArray(item?.photos) ? item.photos.slice(0, 5) : [];
+      draftStickers = Array.isArray(item?.stickers) ? item.stickers.slice() : ["🎟️ Ticket"];
+      draftRating = Number(item?.rating) || 0;
+      draftVoiceData = item?.voiceNote || "";
+      draftChoices = { whereWatched: item?.whereWatched || "Cinema", format: item?.format || "Paperback", sportType: item?.sportType || "Walking" };
+      document.getElementById("cropBox").classList.remove("open");
+      const schema = SCHEMAS[activeSection] || []; document.getElementById("modalTitle").textContent = item ? "Edit Entry" : "New Entry";
+      document.getElementById("modalFields").innerHTML = schema.map(f => {
+        const val = item?.[f.name] ?? ((f.name === "photoDate" || f.name === "entryDate" || f.name === "playedDate" || (activeSection === "journal" && f.name === "createdAt")) ? todayISO() : "");
+        if (f.type === "rating5") return `<div class="field full"><label>${f.label}</label><div id="rating5Box" class="star-picker"></div></div>`;
+        if (f.type === "choice_cards") return `<div class="field full"><label>${f.label}</label><div id="choiceBox_${f.name}" class="choice-grid"></div></div>`;
+        if (f.type === "sticker_picker") return `<div class="field full"><label>${f.label}</label><div id="stickerPickerBox" class="sticker-picker"></div></div>`;
+        if (f.type === "select") return `<div class="field ${f.full ? "full" : ""}"><label>${f.label}</label><select name="${f.name}">${(f.options || []).map(o => `<option value="${o.id}" ${val === o.id ? "selected" : ""}>${o.label}</option>`).join("")}</select></div>`;
+        if (f.type === "voice_note") return `<div class="field full"><label>${f.label}</label><div class="voice-box"><div class="voice-controls"><button type="button" class="btn btn-primary" onclick="toggleVoiceRecord()">🎙 Record / Stop</button><label class="btn btn-ghost" style="cursor:pointer;">Upload Audio <input type="file" accept="audio/*" hidden id="voiceFileInput" /></label><button type="button" class="btn btn-danger" onclick="clearVoiceNote()">Clear</button><span class="meta" id="voiceStatus">${draftVoiceData ? "Audio attached" : ""}</span></div><audio id="voicePlayer" controls preload="metadata" style="display:none;"></audio></div></div>`;
+        if (f.type === "textarea") return `<div class="field ${f.full ? "full" : ""}"><label>${f.label}</label><textarea name="${f.name}">${val}</textarea></div>`;
+        if (f.type === "custom_fields") return `<div class="field full"><div style="display:flex;justify-content:space-between;align-items:center;"><label>${f.label}</label><button type="button" class="btn btn-ghost" onclick="addCustomField()">+ Add Custom Field</button></div><div id="customFieldsList" style="display:flex;flex-direction:column;gap:8px;margin-top:6px;"></div></div>`;
+        if (f.type === "multi_image") return `<div class="field full"><label>${f.label}</label><input type="file" accept="image/*" multiple data-multi-input /><div id="multiPreview" class="multi-preview">${draftMultiPhotos.map(src => `<img src="${src}" alt="Preview" />`).join("")}</div></div>`;
+        if (f.type === "image") return `<div class="field ${f.full ? "full" : ""}"><label>${f.label}</label><div style="display:flex;gap:8px;flex-wrap:wrap;"><input type="file" accept="image/*" data-crop-input="${f.name}" data-ratio="${f.defaultRatio || "free"}" data-lock="${f.lockRatio ? "1" : "0"}" />${f.allowCamera ? `<label class="btn btn-ghost" style="cursor:pointer;">📷 Take Photo <input type="file" accept="image/*" capture="environment" hidden data-crop-input="${f.name}" data-ratio="${f.defaultRatio || "free"}" data-lock="0" /></label>` : ""}</div><input type="hidden" name="${f.name}_data" value="${val}" /><img class="thumb-preview" data-preview="${f.name}" src="${val}" style="display:${val ? "block" : "none"};" alt="Preview" /></div>`;
+        return `<div class="field ${f.full ? "full" : ""}"><label>${f.label}</label><input type="${f.type}" name="${f.name}" value="${val}" ${f.required ? "required" : ""} /></div>`;
+      }).join("");
+      renderRating5(); renderVoiceUI(); renderCustomFieldsEditor(); renderStickerPicker();
+      schema.filter(f => f.type === "choice_cards").forEach(f => renderChoiceCards(f.name, f.choices));
+      document.querySelectorAll("[data-crop-input]").forEach(inp => inp.onchange = () => { const file = inp.files?.[0]; if (!file) return; const r = new FileReader(); r.onload = () => openCropper(r.result, inp.dataset.cropInput, inp.dataset.ratio, inp.dataset.lock === "1"); r.readAsDataURL(file); });
+      const voiceFile = document.getElementById("voiceFileInput"); if (voiceFile) voiceFile.onchange = () => { const file = voiceFile.files?.[0]; if (!file) return; const r = new FileReader(); r.onload = () => { draftVoiceData = r.result; renderVoiceUI(); const st = document.getElementById("voiceStatus"); if (st) st.textContent = "Audio loaded"; }; r.readAsDataURL(file); };
+      const multiInp = document.querySelector("[data-multi-input]"); if (multiInp) multiInp.onchange = async () => { const files = Array.from(multiInp.files || []).slice(0, 5); draftMultiPhotos = await Promise.all(files.map(f => compressImageFile(f, 800))); document.getElementById("multiPreview").innerHTML = draftMultiPhotos.map(src => `<img src="${src}" alt="Preview" />`).join(""); };
+      modal.classList.add("open");
+    }
+    const closeModal = () => { if (mediaRecorder && mediaRecorder.state === "recording") mediaRecorder.stop(); modal.classList.remove("open"); };
+    window.editItem = (id) => { const f = state[activeSection].find(x => x.id === id); if (f) openModal(f); };
+    window.deleteItem = (id) => { state[activeSection] = state[activeSection].filter(x => x.id !== id); saveState(); render(); };
+    document.getElementById("addBtn").onclick = () => openModal(null); document.getElementById("closeModalBtn").onclick = closeModal; document.getElementById("cancelModalBtn").onclick = closeModal;
+    document.getElementById("entryForm").onsubmit = (e) => {
+      e.preventDefault(); const form = e.target, schema = SCHEMAS[activeSection] || [];
+      const record = editingId ? { ...state[activeSection].find(x => x.id === editingId) } : { id: makeId(), createdAt: todayISO() };
+      for (const f of schema) {
+        if (f.type === "image") record[f.name] = form.elements[`${f.name}_data`]?.value || "";
+        else if (f.type === "multi_image") record.photos = draftMultiPhotos.slice(0, 5);
+        else if (f.type === "sticker_picker") record.stickers = draftStickers.slice();
+        else if (f.type === "rating5") record.rating = draftRating;
+        else if (f.type === "voice_note") record.voiceNote = draftVoiceData;
+        else if (f.type === "choice_cards") record[f.name] = draftChoices[f.name] || "";
+        else if (f.type === "custom_fields") record.customFields = draftCustomFields.filter(cf => (cf.key || "").trim() || (cf.value || "").trim());
+        else record[f.name] = form.elements[f.name]?.value ?? "";
+      }
+      const prev = state[activeSection]; state[activeSection] = editingId ? prev.map(x => x.id === editingId ? record : x) : [record, ...prev];
+      if (!saveState()) { state[activeSection] = prev; return; } closeModal(); render();
+    };
+    document.getElementById("exportBtn").onclick = () => { const blob = new Blob([JSON.stringify(state, null, 2)], { type: "application/json" }); const url = URL.createObjectURL(blob), a = document.createElement("a"); a.href = url; a.download = `doje-2027-${todayISO()}.json`; a.click(); URL.revokeObjectURL(url); };
+    document.getElementById("importInput").onchange = async (e) => { const file = e.target.files?.[0]; if (!file) return; try { const parsed = JSON.parse(await file.text()); state = { ...emptyState(), ...parsed }; saveState(); render(); } catch (_) {} };
+    render();
+  </script>
+</body>
+</html>
